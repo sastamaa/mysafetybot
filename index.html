@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Спокій поруч — Mini App</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: var(--tg-theme-bg-color, #f4f5f7);
+      --card: var(--tg-theme-secondary-bg-color, #ffffff);
+      --text: var(--tg-theme-text-color, #14171a);
+      --hint: var(--tg-theme-hint-color, #6b7280);
+      --accent: var(--tg-theme-button-color, #2563eb);
+      --accent-text: var(--tg-theme-button-text-color, #ffffff);
+      --danger: #dc2626;
+      --success: #16a34a;
+      --border: rgba(0, 0, 0, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 14px 14px 86px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .topbar h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .badge {
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--hint);
+      white-space: nowrap;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 0 0 8px;
+    }
+
+    .hint {
+      font-size: 13px;
+      color: var(--hint);
+      margin: 4px 0 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .status-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 12px;
+      text-align: left;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-height: 84px;
+    }
+
+    .status-btn:active {
+      transform: scale(0.98);
+    }
+
+    .status-emoji {
+      font-size: 22px;
+    }
+
+    .status-label {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .status-sub {
+      font-size: 12px;
+      color: var(--hint);
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .btn.secondary {
+      background: rgba(37, 99, 235, 0.12);
+      color: var(--accent);
+    }
+
+    .btn.danger {
+      background: rgba(220, 38, 38, 0.12);
+      color: var(--danger);
+    }
+
+    .sos-hold-btn {
+      width: 100%;
+      border: 1px solid rgba(220, 38, 38, 0.35);
+      background: var(--card);
+      color: var(--danger);
+      border-radius: var(--radius);
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--hint);
+      margin: 10px 0 4px;
+    }
+
+    input[type="text"],
+    input[type="time"],
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .switch-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 0;
+    }
+
+    .contact-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 8px;
+    }
+
+    .contact-item:last-child {
+      border-bottom: none;
+    }
+
+    .pending-banner {
+      position: fixed;
+      left: 14px;
+      right: 14px;
+      bottom: 74px;
+      background: #111827;
+      color: #ffffff;
+      padding: 12px 14px;
+      border-radius: 14px;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      z-index: 20;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+
+    .pending-banner button {
+      background: #ffffff;
+      color: #111827;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .preview-box {
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+      border: 1px dashed var(--border);
+    }
+
+    .preview-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .preview-pill {
+      flex: 1;
+      text-align: center;
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+
+    .nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 4px env(safe-area-inset-bottom, 6px);
+      z-index: 15;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--hint);
+      font-size: 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 4px 2px;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .nav-btn span:first-child {
+      font-size: 18px;
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    .active-timer-box {
+      background: rgba(22, 163, 74, 0.12);
+      border: 1px solid rgba(22, 163, 74, 0.3);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .toast {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      background: var(--success);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+      display: none;
+      z-index: 30;
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <div class="topbar">
+    <h1 id="appTitle">Спокій поруч</h1>
+    <div id="contactsBadge" class="badge">Близьких: 2</div>
+  </div>
+
+  <!-- ЕКРАН 1: ГОЛОВНА -->
+  <section id="screen-home" class="screen active">
+    <div id="activeTimerBanner" class="active-timer-box">
+      <div style="font-weight: 700;">⏱ Таймер активний: <span id="activeTimerCountdown">01:00:00</span></div>
+      <div class="hint" id="activeTimerNote">Бот запитає про стан після завершення часу</div>
+      <button class="btn secondary" style="margin-top: 8px;" onclick="stopWalkTimer()">Я вже в безпеці — зупинити</button>
+    </div>
+
+    <div id="statusGrid" class="grid-2" style="margin-bottom: 12px;"></div>
+
+    <div class="card">
+      <div class="card-title">+ Додати свою кнопку (з антисоромом)</div>
+      <div class="hint">Назва для вас може бути нейтральною, а текст для рідних — зрозумілим.</div>
+      <label for="newBtnLabel">Що бачите на кнопці ви (наприклад, «🎧 Чіл»)</label>
+      <input id="newBtnLabel" type="text" placeholder="🎧 Чіл" />
+
+      <label for="newBtnMessage">Що отримають близькі в Telegram</label>
+      <input id="newBtnMessage" type="text" placeholder="Я вже вдома, все добре" />
+
+      <button class="btn secondary" style="margin-top: 12px;" onclick="addCustomStatus()">Зберегти кнопку</button>
+    </div>
+
+    <button id="sosHoldBtn" class="sos-hold-btn"
+      onpointerdown="startSosHold()"
+      onpointerup="cancelSosHold()"
+      onpointerleave="cancelSosHold()"
+      onpointercancel="cancelSosHold()">
+      Утримуйте 2 сек для тихого сигналу SOS
+    </button>
+    <div class="hint" style="text-align: center;">Захист від випадкового натискання дитиною або в кишені</div>
+  </section>
+
+  <!-- ЕКРАН 2: ПРОГУЛЯНКА ТА ЧЕК-ІН -->
+  <section id="screen-timer" class="screen">
+    <div class="card">
+      <div class="card-title">Разовий таймер (прогулянка, клуб, поїздка)</div>
+      <div class="hint">Бот надішле питання і дві кнопки прямо в Telegram.</div>
+      <div class="chips" id="durationChips">
+        <button type="button" class="chip" data-mins="30" onclick="selectDuration(30, this)">30 хв</button>
+        <button type="button" class="chip active" data-mins="60" onclick="selectDuration(60, this)">1 год</button>
+        <button type="button" class="chip" data-mins="120" onclick="selectDuration(120, this)">2 год</button>
+        <button type="button" class="chip" data-mins="180" onclick="selectDuration(180, this)">3 год</button>
+      </div>
+
+      <div class="switch-row">
+        <span>Прикріпити поточну геолокацію при старті</span>
+        <input id="attachGeo" type="checkbox" checked />
+      </div>
+
+      <button class="btn" style="margin-top: 10px;" onclick="startWalkTimer()">Запустити таймер</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Щоденний чек-ін</div>
+      <div class="hint">Для самотніх людей або регулярної перевірки стану.</div>
+      <div class="switch-row">
+        <span>Питати щодня в обраний час</span>
+        <input id="dailyEnabled" type="checkbox" onchange="saveSettings()" />
+      </div>
+      <label for="dailyTime">Час щоденної перевірки</label>
+      <input id="dailyTime" type="time" value="20:00" onchange="saveSettings()" />
+
+      <label for="graceMinutes">Скільки хвилин чекати відповідь до тривоги рідним</label>
+      <select id="graceMinutes" onchange="saveSettings()">
+        <option value="10">10 хвилин</option>
+        <option value="15" selected>15 хвилин</option>
+        <option value="30">30 хвилин</option>
+      </select>
+    </div>
+  </section>
+
+  <!-- ЕКРАН 3: БЛИЗЬКІ -->
+  <section id="screen-contacts" class="screen">
+    <div class="card">
+      <div class="card-title">Додати довірену людину в Telegram</div>
+      <div class="hint">Близьким не потрібен додаток — лише відкрити посилання в Telegram і натиснути «Старт».</div>
+      <label for="contactRelation">Хто це (наприклад, «Мама» або «Тато»)</label>
+      <input id="contactRelation" type="text" placeholder="Мама" />
+      <button class="btn" style="margin-top: 12px;" onclick="generateInvite()">Створити та надіслати запрошення</button>
+      <div id="inviteBox" class="hint" style="margin-top: 8px; word-break: break-all;"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Підключені отримувачі</div>
+      <div id="contactsList"></div>
+    </div>
+  </section>
+
+  <!-- ЕКРАН 4: КАМУФЛЯЖ -->
+  <section id="screen-camo" class="screen">
+    <div class="card">
+      <div class="card-title">Режим камуфляжу (маскування під трекер)</div>
+      <div class="hint">Навіть якщо хтось подивиться на екран, сповіщення виглядатиме як звичайне побутове нагадування.</div>
+
+      <div class="switch-row" style="margin-top: 8px;">
+        <span>Увімкнути камуфляж запитань</span>
+        <input id="camoEnabled" type="checkbox" onchange="updateCamoFromInputs()" />
+      </div>
+
+      <div class="chips">
+        <button type="button" class="chip" onclick="applyCamoPreset('cat')">🐱 Кіт</button>
+        <button type="button" class="chip" onclick="applyCamoPreset('water')">💧 Вода</button>
+        <button type="button" class="chip" onclick="applyCamoPreset('window')">🪟 Вікно</button>
+      </div>
+
+      <label for="camoQuestion">Текст запитання в сповіщенні</label>
+      <input id="camoQuestion" type="text" value="Погодувала кота?" oninput="updateCamoFromInputs()" />
+
+      <label for="camoSafeText">Безпечна кнопка (означає «Все добре»)</label>
+      <input id="camoSafeText" type="text" value="Так, погодувала" oninput="updateCamoFromInputs()" />
+
+      <label for="camoSosText">Тривожна кнопка (означає тихий SOS)</label>
+      <input id="camoSosText" type="text" value="Ні, нагадати пізніше" oninput="updateCamoFromInputs()" />
+
+      <div class="preview-box">
+        <div class="hint" style="margin-top: 0;">Попередній перегляд сповіщення:</div>
+        <div id="previewQuestion" style="font-weight: 700; margin-top: 4px;">Погодувала кота?</div>
+        <div class="preview-actions">
+          <div id="previewSafe" class="preview-pill">Так, погодувала</div>
+          <div id="previewSos" class="preview-pill" style="color: var(--danger);">Ні, нагадати пізніше</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Банер 5-секундної затримки перед відправкою статусу -->
+  <div id="pendingBanner" class="pending-banner">
+    <span id="pendingText">Надсилаємо статус...</span>
+    <button onclick="cancelPendingStatus()">Скасувати</button>
+  </div>
+
+  <!-- Нижня навігація -->
+  <nav class="nav">
+    <button class="nav-btn active" data-target="screen-home" onclick="switchScreen('screen-home', this)">
+      <span>🏠</span>
+      <span>Головна</span>
+    </button>
+    <button class="nav-btn" data-target="screen-timer" onclick="switchScreen('screen-timer', this)">
+      <span>⏱</span>
+      <span>Прогулянка</span>
+    </button>
+    <button class="nav-btn" data-target="screen-contacts" onclick="switchScreen('screen-contacts', this)">
+      <span>👨‍👩‍👧</span>
+      <span>Близькі</span>
+    </button>
+    <button class="nav-btn" data-target="screen-camo" onclick="switchScreen('screen-camo', this)">
+      <span>🎭</span>
+      <span>Камуфляж</span>
+    </button>
+  </nav>
+
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    const BOT_USERNAME = "YourSafetyBot"; // Замініть на username вашого бота без @
+
+    const state = JSON.parse(localStorage.getItem("calm_app_state_v1") || "null") || {
+      statuses: [
+        { id: "home", label: "Я вдома", message: "Я вже вдома, все добре", emoji: "🏡" },
+        { id: "uni", label: "Я на місці", message: "Безпечно дістався(-лася) до місця призначення", emoji: "📍" },
+        { id: "out", label: "Вийшов(-ла)", message: "Вийшов(-ла) з дому", emoji: "🚶" },
+        { id: "run", label: "На пробіжку", message: "Вийшов(-ла) на пробіжку / прогулянку", emoji: "🏃" }
+      ],
+      contacts: [
+        { id: "c1", relation: "Мама", alertsOnly: false, connected: true },
+        { id: "c2", relation: "Тато", alertsOnly: true, connected: true }
+      ],
+      camo: {
+        enabled: true,
+        question: "Погодувала кота?",
+        safeText: "Так, погодувала",
+        sosText: "Ні, нагадати пізніше"
+      },
+      dailyEnabled: false,
+      dailyTime: "20:00",
+      graceMinutes: "15",
+      walkEndAt: null
+    };
+
+    let selectedDurationMins = 60;
+    let pendingTimer = null;
+    let sosHoldTimer = null;
+    let countdownInterval = null;
+
+    function saveState() {
+      localStorage.setItem("calm_app_state_v1", JSON.stringify(state));
+      updateBadge();
+    }
+
+    function showToast(text) {
+      const el = document.getElementById("toast");
+      el.textContent = text;
+      el.style.display = "block";
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.style.display = "none"; }, 2500);
+    }
+
+    function updateBadge() {
+      document.getElementById("contactsBadge").textContent = `Близьких: ${state.contacts.length}`;
+    }
+
+    function switchScreen(screenId, btnEl) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(screenId).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+    }
+
+    function renderStatuses() {
+      const grid = document.getElementById("statusGrid");
+      grid.innerHTML = "";
+      state.statuses.forEach(item => {
+        const btn = document.createElement("button");
+        btn.className = "status-btn";
+        btn.onclick = () => queueStatus(item);
+        btn.innerHTML = `
+          <span class="status-emoji">${item.emoji || "✅"}</span>
+          <span class="status-label">${escapeHtml(item.label)}</span>
+          <span class="status-sub">Надішле: «${escapeHtml(item.message)}»</span>
+        `;
+        grid.appendChild(btn);
+      });
+    }
+
+    function queueStatus(item) {
+      if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred("light");
+      clearTimeout(pendingTimer);
+
+      const banner = document.getElementById("pendingBanner");
+      document.getElementById("pendingText").textContent = `Надішлемо «${item.label}» через 5 сек...`;
+      banner.style.display = "flex";
+
+      pendingTimer = setTimeout(() => {
+        banner.style.display = "none";
+        dispatchToBot({
+          type: "status",
+          label: item.label,
+          message: item.message,
+          timestamp: new Date().toISOString()
+        });
+        showToast(`Статус «${item.label}» надіслано`);
+      }, 5000);
+    }
+
+    function cancelPendingStatus() {
+      clearTimeout(pendingTimer);
+      document.getElementById("pendingBanner").style.display = "none";
+      showToast("Відправку скасовано");
+    }
+
+    function addCustomStatus() {
+      const label = document.getElementById("newBtnLabel").value.trim();
+      const message = document.getElementById("newBtnMessage").value.trim();
+      if (!label || !message) {
+        showToast("Заповніть обидва поля");
+        return;
+      }
+      state.statuses.push({
+        id: "custom_" + Date.now(),
+        label,
+        message,
+        emoji: "💬"
+      });
+      document.getElementById("newBtnLabel").value = "";
+      document.getElementById("newBtnMessage").value = "";
+      saveState();
+      renderStatuses();
+      showToast("Кнопку додано");
+    }
+
+    function startSosHold() {
+      cancelSosHold();
+      const btn = document.getElementById("sosHoldBtn");
+      btn.textContent = "Утримуйте ще 2 сек...";
+      sosHoldTimer = setTimeout(() => {
+        if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred("warning");
+        dispatchToBot({
+          type: "silent_sos",
+          timestamp: new Date().toISOString()
+        });
+        btn.textContent = "Утримуйте 2 сек для тихого сигналу SOS";
+        showToast("Тихий сигнал SOS надіслано близьким");
+      }, 2000);
+    }
+
+    function cancelSosHold() {
+      clearTimeout(sosHoldTimer);
+      const btn = document.getElementById("sosHoldBtn");
+      if (btn) btn.textContent = "Утримуйте 2 сек для тихого сигналу SOS";
+    }
+
+    function selectDuration(mins, el) {
+      selectedDurationMins = mins;
+      document.querySelectorAll("#durationChips .chip").forEach(c => c.classList.remove("active"));
+      el.classList.add("active");
+    }
+
+    function startWalkTimer() {
+      const useGeo = document.getElementById("attachGeo").checked;
+      const finishPayload = (coords = null) => {
+        const endAt = Date.now() + selectedDurationMins * 60 * 1000;
+        state.walkEndAt = endAt;
+        saveState();
+        startCountdownLoop();
+        dispatchToBot({
+          type: "walk_timer_start",
+          durationMinutes: selectedDurationMins,
+          endAt,
+          graceMinutes: Number(state.graceMinutes),
+          camo: state.camo.enabled ? state.camo : null,
+          coords
+        });
+        showToast(`Таймер запущено на ${selectedDurationMins} хв`);
+        switchScreen("screen-home", document.querySelector('.nav-btn[data-target="screen-home"]'));
+      };
+
+      if (useGeo && navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          pos => finishPayload({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
+          () => finishPayload(null),
+          { timeout: 4000 }
+        );
+      } else {
+        finishPayload(null);
+      }
+    }
+
+    function stopWalkTimer() {
+      state.walkEndAt = null;
+      saveState();
+      document.getElementById("activeTimerBanner").style.display = "none";
+      dispatchToBot({ type: "walk_timer_stop", timestamp: new Date().toISOString() });
+      showToast("Таймер зупинено, усе добре");
+    }
+
+    function startCountdownLoop() {
+      clearInterval(countdownInterval);
+      const banner = document.getElementById("activeTimerBanner");
+      if (!state.walkEndAt || state.walkEndAt <= Date.now()) {
+        banner.style.display = "none";
+        return;
+      }
+      banner.style.display = "block";
+      const tick = () => {
+        const diff = Math.max(0, state.walkEndAt - Date.now());
+        if (diff === 0) {
+          clearInterval(countdownInterval);
+          banner.style.display = "none";
+          return;
+        }
+        const totalSec = Math.floor(diff / 1000);
+        const h = String(Math.floor(totalSec / 3600)).padStart(2, "0");
+        const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+        const s = String(totalSec % 60).padStart(2, "0");
+        document.getElementById("activeTimerCountdown").textContent = `${h}:${m}:${s}`;
+      };
+      tick();
+      countdownInterval = setInterval(tick, 1000);
+    }
+
+    function saveSettings() {
+      state.dailyEnabled = document.getElementById("dailyEnabled").checked;
+      state.dailyTime = document.getElementById("dailyTime").value;
+      state.graceMinutes = document.getElementById("graceMinutes").value;
+      saveState();
+      dispatchToBot({
+        type: "update_schedule",
+        dailyEnabled: state.dailyEnabled,
+        dailyTime: state.dailyTime,
+        graceMinutes: Number(state.graceMinutes)
+      });
+      showToast("Налаштування збережено");
+    }
+
+    function renderContacts() {
+      const list = document.getElementById("contactsList");
+      list.innerHTML = "";
+      if (!state.contacts.length) {
+        list.innerHTML = `<div class="hint">Ще немає підключених близьких.</div>`;
+        return;
+      }
+      state.contacts.forEach(c => {
+        const row = document.createElement("div");
+        row.className = "contact-item";
+        row.innerHTML = `
+          <div>
+            <div style="font-weight: 600;">${escapeHtml(c.relation)}</div>
+            <div class="hint" style="margin:0;">${c.alertsOnly ? "Лише тривоги" : "Усі статуси і тривоги"}</div>
+          </div>
+          <button class="btn danger" style="width:auto; padding: 6px 10px; font-size: 12px;" onclick="removeContact('${c.id}')">Видалити</button>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    function generateInvite() {
+      const relation = document.getElementById("contactRelation").value.trim() || "Близький";
+      const token = "inv_" + Math.random().toString(36).slice(2, 10);
+      const url = `https://t.me/${BOT_USERNAME}?start=${token}`;
+      document.getElementById("inviteBox").innerHTML = `Посилання для <b>${escapeHtml(relation)}</b>: ${escapeHtml(url)}`;
+
+      state.contacts.push({
+        id: "c_" + Date.now(),
+        relation,
+        alertsOnly: false,
+        connected: false
+      });
+      document.getElementById("contactRelation").value = "";
+      saveState();
+      renderContacts();
+      dispatchToBot({ type: "create_invite", relation, token });
+      showToast("Запрошення створено");
+    }
+
+    function removeContact(id) {
+      state.contacts = state.contacts.filter(c => c.id !== id);
+      saveState();
+      renderContacts();
+    }
+
+    function applyCamoPreset(preset) {
+      const presets = {
+        cat: { question: "Погодувала кота?", safeText: "Так, погодувала", sosText: "Ні, нагадати пізніше" },
+        water: { question: "Випила склянку води?", safeText: "Так, випила", sosText: "Пропустити" },
+        window: { question: "Закрила вікно перед виходом?", safeText: "Так, усе закрито", sosText: "Ні, не встигла" }
+      };
+      const p = presets[preset];
+      document.getElementById("camoQuestion").value = p.question;
+      document.getElementById("camoSafeText").value = p.safeText;
+      document.getElementById("camoSosText").value = p.sosText;
+      updateCamoFromInputs();
+    }
+
+    function updateCamoFromInputs() {
+      state.camo.enabled = document.getElementById("camoEnabled").checked;
+      state.camo.question = document.getElementById("camoQuestion").value.trim() || "Чи все добре?";
+      state.camo.safeText = document.getElementById("camoSafeText").value.trim() || "Так";
+      state.camo.sosText = document.getElementById("camoSosText").value.trim() || "Ні";
+
+      document.getElementById("previewQuestion").textContent = state.camo.enabled
+        ? state.camo.question
+        : "Чи все добре?";
+      document.getElementById("previewSafe").textContent = state.camo.enabled
+        ? state.camo.safeText
+        : "Так, все добре";
+      document.getElementById("previewSos").textContent = state.camo.enabled
+        ? state.camo.sosText
+        : "Ні (потрібна допомога)";
+
+      saveState();
+    }
+
+    function dispatchToBot(payload) {
+      const serialized = JSON.stringify(payload);
+      if (tg && typeof tg.sendData === "function") {
+        try {
+          tg.sendData(serialized);
+        } catch (e) {
+          console.log("tg.sendData fallback:", serialized);
+        }
+      } else {
+        console.log("Payload to bot:", payload);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Ініціалізація стану в формах
+    document.getElementById("dailyEnabled").checked = Boolean(state.dailyEnabled);
+    document.getElementById("dailyTime").value = state.dailyTime || "20:00";
+    document.getElementById("graceMinutes").value = state.graceMinutes || "15";
+    document.getElementById("camoEnabled").checked = Boolean(state.camo.enabled);
+    document.getElementById("camoQuestion").value = state.camo.question;
+    document.getElementById("camoSafeText").value = state.camo.safeText;
+    document.getElementById("camoSosText").value = state.camo.sosText;
+
+    updateBadge();
+    renderStatuses();
+    renderContacts();
+    updateCamoFromInputs();
+    startCountdownLoop();
+  </script>
+</body>
+</html>
