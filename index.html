@@ -800,18 +800,23 @@
       saveState();
     }
 
-    function dispatchToBot(payload) {
-      const serialized = JSON.stringify(payload);
-      if (tg && typeof tg.sendData === "function") {
-        try {
-          tg.sendData(serialized);
-        } catch (e) {
-          console.log("tg.sendData fallback:", serialized);
-        }
-      } else {
-        console.log("Payload to bot:", payload);
-      }
+    const WORKER_URL = "https://calm-tracker-api.sashastamarga.workers.dev";
+
+async function dispatchToBot(payload) {
+  try {
+    const res = await fetch(WORKER_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+    if (!data.ok) {
+      showToast("Не вдалося надіслати в Telegram");
     }
+  } catch (e) {
+    showToast("Помилка з'єднання з сервером");
+  }
+}
 
     function escapeHtml(str) {
       return String(str)
