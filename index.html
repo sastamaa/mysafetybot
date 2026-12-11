@@ -722,8 +722,137 @@
       dispatchToBot({ type: "silent_sos" }, "Тихий SOS");
     }
 
-    // --- СПИСОК ПОДІЙ ---
+ // --- СПИСОК ПОДІЙ ---
     function addFeedEntry(title, recipientsText) {
       const now = new Date().toLocaleTimeString("uk-UA", { hour: "2-digit", minute: "2-digit" });
       const items = JSON.parse(localStorage.getItem("calm_feed_v1") || "[]");
-   
+      items.unshift({ title, recipientsText, time: now });
+      localStorage.setItem("calm_feed_v1", JSON.stringify(items.slice(0, 6)));
+      renderFeed();
+    }
+
+    function renderFeed() {
+      const box = document.getElementById("activityFeed");
+      const items = JSON.parse(localStorage.getItem("calm_feed_v1") || "[]");
+      if (items.length === 0) {
+        box.innerHTML = `<div class="timer-desc" style="margin-bottom:0;">Ще немає відправлених статусів.</div>`;
+        return;
+      }
+      box.innerHTML = items
+        .map(
+          (it) => `
+        <div class="list-row">
+          <div>
+            <div class="list-row-main">${escapeHtml(it.title)}</div>
+            <div class="list-row-meta">Кому: ${escapeHtml(it.recipientsText)} · ${escapeHtml(it.time)}</div>
+          </div>
+          <span class="pill-active">Надіслано</span>
+        </div>`
+        )
+        .join("");
+    }
+
+    // --- БЛИЗЬКІ ТА ВІДПРАВКА ---
+    async function loadContacts() {
+      const box = document.getElementById("contactsList");
+      if (!currentUserId) {
+        box.innerHTML = `<div class="timer-desc" style="margin-bottom:0;">Відкрийте додаток у Telegram, щоб побачити список близьких.</div>`;
+        return;
+      }
+      try {
+        const res = await fetch(`${WORKER_URL}/contacts?userId=${encodeURIComponent(currentUserId)}`);
+        const data = await res.json();
+        const contacts = data.contacts || [];
+        if (contacts.length === 0) {
+          box.innerHTML = `<div class="timer-desc" style="margin-bottom:0;">Поки ніхто не прив’язаний. Надішліть посилання-запрошення вище.</div>`;
+          return;
+        }
+        box.innerHTML = contacts
+          .map(
+            (c) => `
+          <div class="list-row">
+            <div class="list-row-main">👤 ${escapeHtml(c.name)}</div>
+            <span class="pill-active">Прив’язано</span>
+          </div>`
+          )
+          .join("");
+      } catch {
+        box.innerHTML = `<div class="timer-desc" style="margin-bottom:0;">Не вдалося завантажити список.</div>`;
+      }
+    }
+
+    async function dispatchToBot(payload, feedTitle = "Подія") {
+      try {
+        const res = await fetch(WORKER_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            ...payload,
+            userId: currentUserId,
+          }),
+        });
+        const data = await res.json();
+        if (data.ok) {
+          const names = Array.isArray(data.recipientNames) && data.recipientNames.length > 0
+            ? data.recipientNames.join(", ")
+            : "прив'язаним близьким";
+          showToast(`Надіслано для: ${names}`);
+          addFeedEntry(feedTitle, names);
+        } else {
+          showToast(
+            data.error === "No linked trusted contacts"
+              ? "Спочатку прив’яжіть близького у вкладці «Близькі»"
+              : "Не вдалося надіслати"
+          );
+        }
+      } catch {
+        showToast("Помилка з'єднання з сервером");
+      }
+    }
+
+    function sendStatus(label, message) {
+      showToast(`Відправляємо: ${label}...`);
+      dispatchToBot({ type: "status", label, message }, label);
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-pane").forEach((s) => s.classList.remove("active"));
+      document.querySelectorAll(".dock-btn").forEach((b) => b.classList.remove("active"));
+      document.getElementById(`tab-${tabName}`).classList.add("active");
+      document.getElementById(`nav-${tabName}`).classList.add("active");
+      if (tabName === "contacts") loadContacts();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
+    }
+
+    async function copyInviteLink() {
+      try {
+        await navigator.clipboard.writeText(inviteLink);
+        showToast("Посилання-запрошення скопійовано");
+      } catch {
+        showToast("Скопіюйте посилання з поля вище");
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    loadCamoText();
+    renderStatuses();
+    renderTimer();
+    renderFeed();
+    loadContacts();
+  </script>
+</body>
+</html>
