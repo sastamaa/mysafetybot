@@ -7,13 +7,19 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #0f1110;
-      --card: #171a18;
-      --card-border: #262b28;
-      --text: #f3f5f4;
-      --muted: #9aa39e;
-      --accent: #2ecc71;
-      --danger: #e74c3c;
+      --bg: #eef7f5;
+      --surface: #ffffff;
+      --surface-soft: #f7faf9;
+      --border: #dce9e5;
+      --text: #1b2a27;
+      --muted: #647873;
+      --teal: #3f7a6d;
+      --teal-dark: #2c5b51;
+      --yellow: #ffd166;
+      --yellow-soft: #fff6de;
+      --coral: #ff7b7b;
+      --coral-soft: #ffe8e8;
+      --mint-soft: #e2f3ee;
     }
 
     * {
@@ -23,131 +29,253 @@
 
     body {
       margin: 0;
-      padding: 16px 16px 86px;
+      padding: 0 0 92px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
     }
 
-    h1 {
-      font-size: 22px;
-      margin: 0;
-      font-weight: 700;
+    /* Шапка у стилі третього прикладу з хвилею */
+    .hero-header {
+      background: var(--teal);
+      color: #ffffff;
+      padding: 18px 18px 28px;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 16px;
     }
 
-    .topbar {
+    .hero-header::after {
+      content: "";
+      position: absolute;
+      right: -26px;
+      top: -26px;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: var(--yellow);
+      opacity: 0.9;
+    }
+
+    .hero-header::before {
+      content: "";
+      position: absolute;
+      right: 48px;
+      bottom: -32px;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: var(--coral);
+      opacity: 0.85;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: -0.2px;
+    }
+
+    .hero-sub {
+      font-size: 13px;
+      opacity: 0.9;
+      margin-top: 4px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .id-pill {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(6px);
+      color: #ffffff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .container {
+      padding: 0 16px;
+    }
+
+    /* Картка таймера з жовтим акцентом */
+    .timer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 22px rgba(44, 91, 81, 0.06);
+    }
+
+    .timer-badge-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .badge {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .timer-box {
-      background: #132219;
-      border: 1px solid #234731;
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 16px;
-    }
-
-    .timer-title {
-      font-weight: 600;
-      font-size: 15px;
-      margin-bottom: 4px;
-    }
-
-    .timer-sub {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 12px;
-      line-height: 1.4;
-    }
-
-    .btn-primary {
-      width: 100%;
-      border: none;
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 14px;
-      font-weight: 600;
-      background: #233b2c;
-      color: #a8f0c3;
-      cursor: pointer;
-    }
-
-    .btn-accent {
-      width: 100%;
-      border: none;
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 14px;
-      font-weight: 600;
-      background: var(--accent);
-      color: #08130c;
-      cursor: pointer;
-    }
-
-    .btn-secondary {
-      flex: 1;
-      border: 1px solid var(--card-border);
-      background: #1e2320;
-      color: var(--text);
-      border-radius: 12px;
-      padding: 11px 12px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .status-card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 14px;
-      text-align: left;
-      color: var(--text);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-      min-height: 118px;
-      position: relative;
-    }
-
-    .status-card:active {
-      transform: scale(0.99);
-      border-color: var(--accent);
-    }
-
-    .status-icon {
-      font-size: 20px;
       margin-bottom: 8px;
     }
 
-    .status-label {
+    .tag-yellow {
+      background: var(--yellow-soft);
+      color: #7a5600;
+      border: 1px solid #ffe49e;
+      font-size: 11px;
       font-weight: 700;
-      font-size: 15px;
-      margin-bottom: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
     }
 
-    .status-sub {
+    .timer-heading {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0 0 4px;
+    }
+
+    .timer-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 12px;
+      line-height: 1.4;
+    }
+
+    .btn-teal {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      background: var(--teal);
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .btn-teal:active {
+      background: var(--teal-dark);
+    }
+
+    .btn-yellow {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      background: var(--yellow);
+      color: #2b2106;
+      cursor: pointer;
+    }
+
+    .btn-soft {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 11px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-coral {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      background: var(--coral);
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .section-label {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 18px 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Сітка кольорових акцентних карток */
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .status-tile {
+      border-radius: 22px;
+      padding: 14px;
+      text-align: left;
+      cursor: pointer;
+      border: 1px solid transparent;
+      display: flex;
+      flex-direction: column;
+      min-height: 122px;
+      box-shadow: 0 6px 16px rgba(27, 42, 39, 0.05);
+      transition: transform 0.12s ease;
+    }
+
+    .status-tile:active {
+      transform: scale(0.98);
+    }
+
+    .tile-mint {
+      background: var(--surface);
+      border-color: #cbe3dc;
+    }
+
+    .tile-yellow {
+      background: var(--yellow-soft);
+      border-color: #f6dc93;
+    }
+
+    .tile-coral {
+      background: var(--coral-soft);
+      border-color: #ffc9c9;
+    }
+
+    .tile-teal {
+      background: var(--mint-soft);
+      border-color: #bfe2d8;
+    }
+
+    .tile-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .tile-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .tile-sub {
       font-size: 12px;
       color: var(--muted);
       line-height: 1.35;
@@ -157,12 +285,13 @@
       overflow: hidden;
     }
 
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 14px;
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
       margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(44, 91, 81, 0.05);
     }
 
     .field {
@@ -172,102 +301,135 @@
     .field label {
       display: block;
       font-size: 12px;
+      font-weight: 600;
       color: var(--muted);
       margin-bottom: 5px;
     }
 
     .field input {
       width: 100%;
-      background: #101311;
-      border: 1px solid var(--card-border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      color: var(--text);
-      font-size: 14px;
-    }
-
-    .invite-link-box {
-      background: #101311;
-      border: 1px dashed #343c37;
-      border-radius: 10px;
-      padding: 10px;
-      font-size: 12px;
-      color: #c7d1cb;
-      word-break: break-all;
-      margin: 10px 0;
-    }
-
-    .contact-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 12px;
-      background: #111412;
-      border: 1px solid #232825;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
       border-radius: 12px;
-      margin-top: 8px;
-      font-size: 13px;
+      padding: 11px 12px;
+      font-size: 14px;
+      color: var(--text);
     }
 
-    .row-actions {
+    .invite-box {
+      background: var(--surface-soft);
+      border: 1px dashed #9fc5ba;
+      border-radius: 14px;
+      padding: 11px 12px;
+      font-size: 12px;
+      color: var(--teal-dark);
+      word-break: break-all;
+      margin: 10px 0 12px;
+    }
+
+    .row-gap {
       display: flex;
       gap: 8px;
     }
 
-    .section {
+    /* Зрозумілий список подій та близьких */
+    .list-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      border: 1px solid #e6f0ed;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+
+    .list-row-main {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .list-row-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .pill-active {
+      background: var(--mint-soft);
+      color: var(--teal-dark);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .tab-pane {
       display: none;
     }
 
-    .section.active {
+    .tab-pane.active {
       display: block;
     }
 
-    .bottom-nav {
+    /* Нижня панель навігації */
+    .dock-nav {
       position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: #121513;
-      border-top: 1px solid var(--card-border);
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      padding: 8px 6px 12px;
+      padding: 8px 6px;
+      box-shadow: 0 10px 26px rgba(27, 42, 39, 0.12);
+      z-index: 50;
     }
 
-    .nav-btn {
+    .dock-btn {
       background: none;
       border: none;
       color: var(--muted);
       font-size: 11px;
+      font-weight: 600;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
+      padding: 4px 2px;
+      border-radius: 14px;
       cursor: pointer;
     }
 
-    .nav-btn.active {
-      color: var(--text);
-      font-weight: 600;
+    .dock-btn.active {
+      background: var(--mint-soft);
+      color: var(--teal-dark);
+      font-weight: 800;
     }
 
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 78px;
+      bottom: 84px;
       transform: translateX(-50%);
-      background: #202622;
-      color: #fff;
-      border: 1px solid #354039;
+      background: var(--teal-dark);
+      color: #ffffff;
       padding: 10px 16px;
-      border-radius: 14px;
+      border-radius: 16px;
       font-size: 13px;
+      font-weight: 600;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease;
-      z-index: 999;
+      z-index: 100;
       max-width: 92%;
       text-align: center;
+      box-shadow: 0 8px 20px rgba(27, 42, 39, 0.2);
     }
 
     .toast.show {
@@ -276,106 +438,128 @@
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <h1>Спокій поруч</h1>
-    <div class="badge" id="userBadge">ID: —</div>
-  </div>
-
-  <!-- ГОЛОВНА -->
-  <div id="tab-home" class="section active">
-    <div class="timer-box">
-      <div class="timer-title" id="timerStatusText">Таймер активний: 00:20:00</div>
-      <div class="timer-sub">Бот надішле сповіщення про стан після завершення часу</div>
-      <button class="btn-primary" id="toggleTimerBtn" onclick="toggleWalkTimer()">
-        Я вже в безпеці — зупинити
-      </button>
+  <header class="hero-header">
+    <div class="hero-top">
+      <h1 class="hero-title">Спокій поруч</h1>
+      <div class="id-pill" id="userBadge">ID: —</div>
     </div>
+    <div class="hero-sub">Швидкі відмітки стану та спокій для близьких</div>
+  </header>
 
-    <div class="grid" id="statusesGrid"></div>
-
-    <div class="panel">
-      <div class="timer-title">+ Додати свою кнопку (з антисоромом)</div>
-      <div class="timer-sub">Назва для вас може бути нейтральною, а текст для рідних — зрозумілим.</div>
-      <div class="field">
-        <label>Що бачите на кнопці ви (наприклад, «🎧 Чіл»)</label>
-        <input type="text" id="customLabelInput" placeholder="Наприклад: 🎧 Чіл" />
-      </div>
-      <div class="field">
-        <label>Що отримають близькі в Telegram</label>
-        <input type="text" id="customMessageInput" placeholder="Наприклад: Я вже вдома, все добре" />
-      </div>
-      <button class="btn-secondary" style="width:100%;" onclick="addCustomStatus()">Зберегти кнопку</button>
-    </div>
-  </div>
-
-  <!-- ПРОГУЛЯНКА -->
-  <div id="tab-walk" class="section">
-    <div class="panel">
-      <div class="timer-title">Таймер прогулянки</div>
-      <div class="timer-sub">Запустіть таймер на 30 або 60 хвилин. Час зберігається навіть при згортанні додатка.</div>
-      <div class="row-actions">
-        <button class="btn-secondary" onclick="startWalk(30)">30 хв</button>
-        <button class="btn-secondary" onclick="startWalk(60)">60 хв</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- БЛИЗЬКІ -->
-  <div id="tab-contacts" class="section">
-    <div class="panel">
-      <div class="timer-title">Запросити близьких</div>
-      <div class="timer-sub">
-        Надішліть це посилання мамі, тату чи довіреній людині. Коли вони натиснуть «Start» у боті, вони з’являться у списку нижче.
-      </div>
-      <div class="invite-link-box" id="inviteLinkText">Завантаження посилання...</div>
-      <div class="row-actions">
-        <button class="btn-accent" onclick="copyInviteLink()">Скопіювати запрошення</button>
-        <button class="btn-secondary" onclick="loadContacts()">Оновити список</button>
-      </div>
-    </div>
-
-    <div class="panel">
-      <div class="timer-title">Прив’язані близькі</div>
-      <div id="contactsList">
-        <div class="timer-sub" style="margin-bottom:0;">Завантаження списку...</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- КАМУФЛЯЖ -->
-  <div id="tab-camo" class="section">
-    <div class="panel">
-      <div class="timer-title">Камуфляжний режим</div>
-      <div class="timer-sub">Зовні виглядає як звичайна щоденна звичка.</div>
-      <div class="field">
-        <label>Текст питання/звички на екрані</label>
-        <input type="text" id="camoTitleInput" value="Погодувати кота?" oninput="saveCamoText()" />
-      </div>
-      <div class="row-actions" style="margin-top:10px;">
-        <button class="btn-secondary" onclick="sendSafeCamo()">Безпечна дія</button>
-        <button class="btn-secondary" style="border-color: rgba(231,76,60,0.45); color:#ffb3ab;" onclick="sendSilentSos()">
-          Тихий SOS
+  <main class="container">
+    <!-- ГОЛОВНА -->
+    <section id="tab-home" class="tab-pane active">
+      <div class="timer-card">
+        <div class="timer-badge-row">
+          <span class="tag-yellow">Контроль часу</span>
+        </div>
+        <div class="timer-heading" id="timerStatusText">Таймер активний: 00:20:00</div>
+        <div class="timer-desc">Бот надішле сповіщення про стан після завершення часу</div>
+        <button class="btn-teal" id="toggleTimerBtn" onclick="toggleWalkTimer()">
+          Я вже в безпеці — зупинити
         </button>
       </div>
-    </div>
-  </div>
+
+      <div class="section-label">
+        <span>Швидкі статуси</span>
+      </div>
+      <div class="status-grid" id="statusesGrid"></div>
+
+      <div class="card" style="margin-top:16px;">
+        <div class="timer-heading">+ Додати свою кнопку (з антисоромом)</div>
+        <div class="timer-desc">Назва для вас може бути нейтральною, а текст для рідних — зрозумілим.</div>
+        <div class="field">
+          <label>Що бачите на кнопці ви (наприклад, «🎧 Чіл»)</label>
+          <input type="text" id="customLabelInput" placeholder="Наприклад: 🎧 Чіл" />
+        </div>
+        <div class="field">
+          <label>Що отримають близькі в Telegram</label>
+          <input type="text" id="customMessageInput" placeholder="Наприклад: Я вже вдома, все добре" />
+        </div>
+        <button class="btn-soft" style="width:100%;" onclick="addCustomStatus()">Зберегти кнопку</button>
+      </div>
+
+      <div class="card">
+        <div class="timer-heading">Останні події</div>
+        <div id="activityFeed">
+          <div class="timer-desc" style="margin-bottom:0;">Ще немає відправлених статусів за сьогодні.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ПРОГУЛЯНКА -->
+    <section id="tab-walk" class="tab-pane">
+      <div class="card">
+        <div class="timer-badge-row">
+          <span class="tag-yellow">Маршрут і час</span>
+        </div>
+        <div class="timer-heading">Таймер прогулянки</div>
+        <div class="timer-desc">Оберіть тривалість. Час зберігається навіть якщо згорнути додаток.</div>
+        <div class="row-gap">
+          <button class="btn-yellow" onclick="startWalk(30)">30 хв</button>
+          <button class="btn-teal" onclick="startWalk(60)">60 хв</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- БЛИЗЬКІ -->
+    <section id="tab-contacts" class="tab-pane">
+      <div class="card">
+        <div class="timer-heading">Запросити близьких</div>
+        <div class="timer-desc">
+          Надішліть це посилання мамі, тату чи довіреній людині. Коли вони натиснуть «Start» у боті, вони з’являться у списку нижче.
+        </div>
+        <div class="invite-box" id="inviteLinkText">Завантаження посилання...</div>
+        <div class="row-gap">
+          <button class="btn-teal" style="flex:1.4;" onclick="copyInviteLink()">Скопіювати запрошення</button>
+          <button class="btn-soft" onclick="loadContacts()">Оновити</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="timer-heading">Прив’язані близькі</div>
+        <div id="contactsList">
+          <div class="timer-desc" style="margin-bottom:0;">Завантаження списку...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- КАМУФЛЯЖ -->
+    <section id="tab-camo" class="tab-pane">
+      <div class="card">
+        <div class="timer-badge-row">
+          <span class="tag-yellow">Повсякденна звичка</span>
+        </div>
+        <div class="timer-heading">Камуфляжний режим</div>
+        <div class="timer-desc">Зовні виглядає як звичайна відмітка щоденної справи.</div>
+        <div class="field">
+          <label>Текст питання або звички на екрані</label>
+          <input type="text" id="camoTitleInput" value="Погодувати кота?" oninput="saveCamoText()" />
+        </div>
+        <div class="row-gap" style="margin-top:12px;">
+          <button class="btn-teal" onclick="sendSafeCamo()">Безпечна дія</button>
+          <button class="btn-coral" onclick="sendSilentSos()">Тихий SOS</button>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <div class="toast" id="toast"></div>
 
-  <nav class="bottom-nav">
-    <button class="nav-btn active" id="nav-home" onclick="switchTab('home')">
+  <nav class="dock-nav">
+    <button class="dock-btn active" id="nav-home" onclick="switchTab('home')">
       <span>🏠</span>
       <span>Головна</span>
     </button>
-    <button class="nav-btn" id="nav-walk" onclick="switchTab('walk')">
+    <button class="dock-btn" id="nav-walk" onclick="switchTab('walk')">
       <span>⏱</span>
       <span>Прогулянка</span>
     </button>
-    <button class="nav-btn" id="nav-contacts" onclick="switchTab('contacts')">
+    <button class="dock-btn" id="nav-contacts" onclick="switchTab('contacts')">
       <span>👥</span>
       <span>Близькі</span>
     </button>
-    <button class="nav-btn" id="nav-camo" onclick="switchTab('camo')">
+    <button class="dock-btn" id="nav-camo" onclick="switchTab('camo')">
       <span>🎭</span>
       <span>Камуфляж</span>
     </button>
@@ -400,20 +584,22 @@
 
     document.getElementById("userBadge").textContent = currentUserId
       ? `ID: ${currentUserId}`
-      : "ID: тест у браузері";
+      : "ID: тест";
     document.getElementById("inviteLinkText").textContent = inviteLink;
 
     // --- СТАТУСИ ТА КАСТОМНІ КНОПКИ ---
     const DEFAULT_STATUSES = [
-      { icon: "🏡", label: "Я вдома", message: "Я вже вдома, все добре" },
-      { icon: "📍", label: "Я на місці", message: "Безпечно дістався(-лася) до місця призначення" },
-      { icon: "🚶", label: "Вийшов(-ла)", message: "Вийшов(-ла) з дому" },
-      { icon: "🏃", label: "На пробіжку", message: "Вийшов(-ла) на пробіжку / прогулянку" },
+      { icon: "🏡", label: "Я вдома", message: "Я вже вдома, все добре", style: "tile-mint" },
+      { icon: "📍", label: "Я на місці", message: "Безпечно дістався(-лася) до місця призначення", style: "tile-yellow" },
+      { icon: "🚶", label: "Вийшов(-ла)", message: "Вийшов(-ла) з дому", style: "tile-teal" },
+      { icon: "🏃", label: "На пробіжку", message: "Вийшов(-ла) на пробіжку / прогулянку", style: "tile-coral" },
     ];
+
+    const TILE_STYLES = ["tile-mint", "tile-yellow", "tile-teal", "tile-coral"];
 
     function loadStatuses() {
       try {
-        const saved = JSON.parse(localStorage.getItem("calm_statuses") || "null");
+        const saved = JSON.parse(localStorage.getItem("calm_statuses_v2") || "null");
         if (Array.isArray(saved) && saved.length >= 4) return saved;
       } catch {}
       return DEFAULT_STATUSES;
@@ -423,14 +609,15 @@
       const list = loadStatuses();
       const grid = document.getElementById("statusesGrid");
       grid.innerHTML = "";
-      list.forEach((item) => {
+      list.forEach((item, idx) => {
+        const styleClass = item.style || TILE_STYLES[idx % TILE_STYLES.length];
         const btn = document.createElement("button");
-        btn.className = "status-card";
+        btn.className = `status-tile ${styleClass}`;
         btn.onclick = () => sendStatus(item.label, item.message);
         btn.innerHTML = `
-          <div class="status-icon">${item.icon || "💬"}</div>
-          <div class="status-label">${escapeHtml(item.label)}</div>
-          <div class="status-sub">Надішле: «${escapeHtml(item.message)}»</div>
+          <div class="tile-icon">${item.icon || "💬"}</div>
+          <div class="tile-title">${escapeHtml(item.label)}</div>
+          <div class="tile-sub">Надішле: «${escapeHtml(item.message)}»</div>
         `;
         grid.appendChild(btn);
       });
@@ -444,15 +631,20 @@
         return;
       }
       const list = loadStatuses();
-      list.push({ icon: "💬", label, message });
-      localStorage.setItem("calm_statuses", JSON.stringify(list));
+      list.push({
+        icon: "💬",
+        label,
+        message,
+        style: TILE_STYLES[list.length % TILE_STYLES.length],
+      });
+      localStorage.setItem("calm_statuses_v2", JSON.stringify(list));
       document.getElementById("customLabelInput").value = "";
       document.getElementById("customMessageInput").value = "";
       renderStatuses();
       showToast("Кнопку додано");
     }
 
-    // --- ТАЙМЕР ЗІ ЗБЕРЕЖЕННЯМ ЧАСУ ЗАВЕРШЕННЯ ---
+    // --- ТАЙМЕР ---
     const TIMER_KEY = "calm_timer_end_at";
 
     function getTimerEndAt() {
@@ -491,7 +683,7 @@
       localStorage.setItem(TIMER_KEY, String(endAt));
       renderTimer();
       switchTab("home");
-      dispatchToBot({ type: "walk_timer_start", durationMinutes: minutes });
+      dispatchToBot({ type: "walk_timer_start", durationMinutes: minutes }, `Таймер на ${minutes} хв`);
     }
 
     function toggleWalkTimer() {
@@ -499,7 +691,7 @@
       if (endAt > Date.now()) {
         localStorage.setItem(TIMER_KEY, "0");
         renderTimer();
-        dispatchToBot({ type: "walk_timer_stop" });
+        dispatchToBot({ type: "walk_timer_stop" }, "Таймер зупинено");
       } else {
         startWalk(30);
       }
@@ -518,7 +710,7 @@
 
     function loadCamoText() {
       const saved = localStorage.getItem("calm_camo_title");
-      if (saved) document.getElementById("camoTitleInput").value = saved;
+      if (saved !== null) document.getElementById("camoTitleInput").value = saved;
     }
 
     function sendSafeCamo() {
@@ -527,108 +719,11 @@
     }
 
     function sendSilentSos() {
-      dispatchToBot({ type: "silent_sos" });
+      dispatchToBot({ type: "silent_sos" }, "Тихий SOS");
     }
 
-    // --- БЛИЗЬКІ ТА ВІДПРАВКА ---
-    async function loadContacts() {
-      const box = document.getElementById("contactsList");
-      if (!currentUserId) {
-        box.innerHTML = `<div class="timer-sub" style="margin-bottom:0;">Відкрийте додаток у Telegram, щоб побачити список близьких.</div>`;
-        return;
-      }
-      try {
-        const res = await fetch(`${WORKER_URL}/contacts?userId=${encodeURIComponent(currentUserId)}`);
-        const data = await res.json();
-        const contacts = data.contacts || [];
-        if (contacts.length === 0) {
-          box.innerHTML = `<div class="timer-sub" style="margin-bottom:0;">Поки ніхто не прив’язаний. Надішліть посилання-запрошення вище.</div>`;
-          return;
-        }
-        box.innerHTML = contacts
-          .map(
-            (c) => `
-          <div class="contact-item">
-            <span>👤 ${escapeHtml(c.name)}</span>
-            <span style="color: var(--accent);">Активний</span>
-          </div>`
-          )
-          .join("");
-      } catch {
-        box.innerHTML = `<div class="timer-sub" style="margin-bottom:0;">Не вдалося завантажити список.</div>`;
-      }
-    }
-
-    async function dispatchToBot(payload) {
-      try {
-        const res = await fetch(WORKER_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            ...payload,
-            userId: currentUserId,
-          }),
-        });
-        const data = await res.json();
-        if (data.ok) {
-          const names = Array.isArray(data.recipientNames) && data.recipientNames.length > 0
-            ? data.recipientNames.join(", ")
-            : "прив'язаним близьким";
-          showToast(`Надіслано для: ${names}`);
-        } else {
-          showToast(
-            data.error === "No linked trusted contacts"
-              ? "Спочатку прив’яжіть близького у вкладці «Близькі»"
-              : "Не вдалося надіслати"
-          );
-        }
-      } catch {
-        showToast("Помилка з'єднання з сервером");
-      }
-    }
-
-    function sendStatus(label, message) {
-      showToast(`Відправляємо: ${label}...`);
-      dispatchToBot({ type: "status", label, message });
-    }
-
-    function switchTab(tabName) {
-      document.querySelectorAll(".section").forEach((s) => s.classList.remove("active"));
-      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
-      document.getElementById(`tab-${tabName}`).classList.add("active");
-      document.getElementById(`nav-${tabName}`).classList.add("active");
-      if (tabName === "contacts") loadContacts();
-    }
-
-    function showToast(msg) {
-      const toast = document.getElementById("toast");
-      toast.textContent = msg;
-      toast.classList.add("show");
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
-    }
-
-    async function copyInviteLink() {
-      try {
-        await navigator.clipboard.writeText(inviteLink);
-        showToast("Посилання-запрошення скопійовано");
-      } catch {
-        showToast("Скопіюйте посилання з поля вище");
-      }
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    loadCamoText();
-    renderStatuses();
-    renderTimer();
-    loadContacts();
-  </script>
-</body>
-</html>
+    // --- СПИСОК ПОДІЙ ---
+    function addFeedEntry(title, recipientsText) {
+      const now = new Date().toLocaleTimeString("uk-UA", { hour: "2-digit", minute: "2-digit" });
+      const items = JSON.parse(localStorage.getItem("calm_feed_v1") || "[]");
+   
