@@ -22,10 +22,7 @@
       --mint-soft: #e2f3ee;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
@@ -35,7 +32,6 @@
       color: var(--text);
     }
 
-    /* Шапка у стилі третього прикладу з хвилею */
     .hero-header {
       background: var(--teal);
       color: #ffffff;
@@ -80,24 +76,11 @@
       z-index: 2;
     }
 
-    .hero-title {
-      font-size: 22px;
-      font-weight: 800;
-      margin: 0;
-      letter-spacing: -0.2px;
-    }
-
-    .hero-sub {
-      font-size: 13px;
-      opacity: 0.9;
-      margin-top: 4px;
-      position: relative;
-      z-index: 2;
-    }
+    .hero-title { font-size: 22px; font-weight: 800; margin: 0; }
+    .hero-sub { font-size: 13px; opacity: 0.9; margin-top: 4px; position: relative; z-index: 2; }
 
     .id-pill {
-      background: rgba(255, 255, 255, 0.2);
-      backdrop-filter: blur(6px);
+      background: rgba(255, 255, 255, 0.22);
       color: #ffffff;
       padding: 6px 12px;
       border-radius: 999px;
@@ -106,184 +89,7 @@
       white-space: nowrap;
     }
 
-    .container {
-      padding: 0 16px;
-    }
-
-    /* Картка таймера з жовтим акцентом */
-    .timer-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 16px;
-      margin-bottom: 16px;
-      box-shadow: 0 8px 22px rgba(44, 91, 81, 0.06);
-    }
-
-    .timer-badge-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .tag-yellow {
-      background: var(--yellow-soft);
-      color: #7a5600;
-      border: 1px solid #ffe49e;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .timer-heading {
-      font-size: 16px;
-      font-weight: 800;
-      margin: 0 0 4px;
-    }
-
-    .timer-desc {
-      font-size: 13px;
-      color: var(--muted);
-      margin: 0 0 12px;
-      line-height: 1.4;
-    }
-
-    .btn-teal {
-      width: 100%;
-      border: none;
-      border-radius: 14px;
-      padding: 12px 14px;
-      font-size: 14px;
-      font-weight: 700;
-      background: var(--teal);
-      color: #ffffff;
-      cursor: pointer;
-    }
-
-    .btn-teal:active {
-      background: var(--teal-dark);
-    }
-
-    .btn-yellow {
-      width: 100%;
-      border: none;
-      border-radius: 14px;
-      padding: 12px 14px;
-      font-size: 14px;
-      font-weight: 700;
-      background: var(--yellow);
-      color: #2b2106;
-      cursor: pointer;
-    }
-
-    .btn-soft {
-      flex: 1;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--text);
-      border-radius: 14px;
-      padding: 11px 12px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-coral {
-      width: 100%;
-      border: none;
-      border-radius: 14px;
-      padding: 12px 14px;
-      font-size: 14px;
-      font-weight: 700;
-      background: var(--coral);
-      color: #ffffff;
-      cursor: pointer;
-    }
-
-    .section-label {
-      font-size: 15px;
-      font-weight: 800;
-      margin: 18px 0 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    /* Сітка кольорових акцентних карток */
-    .status-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    .status-tile {
-      border-radius: 22px;
-      padding: 14px;
-      text-align: left;
-      cursor: pointer;
-      border: 1px solid transparent;
-      display: flex;
-      flex-direction: column;
-      min-height: 122px;
-      box-shadow: 0 6px 16px rgba(27, 42, 39, 0.05);
-      transition: transform 0.12s ease;
-    }
-
-    .status-tile:active {
-      transform: scale(0.98);
-    }
-
-    .tile-mint {
-      background: var(--surface);
-      border-color: #cbe3dc;
-    }
-
-    .tile-yellow {
-      background: var(--yellow-soft);
-      border-color: #f6dc93;
-    }
-
-    .tile-coral {
-      background: var(--coral-soft);
-      border-color: #ffc9c9;
-    }
-
-    .tile-teal {
-      background: var(--mint-soft);
-      border-color: #bfe2d8;
-    }
-
-    .tile-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
-      background: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      margin-bottom: 10px;
-    }
-
-    .tile-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
-
-    .tile-sub {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.35;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
+    .container { padding: 0 16px; }
 
     .card {
       background: var(--surface);
@@ -294,147 +100,145 @@
       box-shadow: 0 6px 18px rgba(44, 91, 81, 0.05);
     }
 
-    .field {
-      margin-bottom: 10px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
-
-    .field input {
-      width: 100%;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 12px;
-      font-size: 14px;
-      color: var(--text);
-    }
-
-    .invite-box {
-      background: var(--surface-soft);
-      border: 1px dashed #9fc5ba;
-      border-radius: 14px;
-      padding: 11px 12px;
-      font-size: 12px;
-      color: var(--teal-dark);
-      word-break: break-all;
-      margin: 10px 0 12px;
-    }
-
-    .row-gap {
-      display: flex;
-      gap: 8px;
-    }
-
-    /* Зрозумілий список подій та близьких */
-    .list-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 11px 12px;
-      border-radius: 14px;
-      background: var(--surface-soft);
-      border: 1px solid #e6f0ed;
-      margin-top: 8px;
-      font-size: 13px;
-    }
-
-    .list-row-main {
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .list-row-meta {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .pill-active {
-      background: var(--mint-soft);
-      color: var(--teal-dark);
+    .tag-yellow {
+      display: inline-block;
+      background: var(--yellow-soft);
+      color: #7a5600;
+      border: 1px solid #ffe49e;
       font-size: 11px;
       font-weight: 700;
-      padding: 4px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
-      white-space: nowrap;
+      margin-bottom: 8px;
     }
 
-    .tab-pane {
-      display: none;
+    .timer-heading { font-size: 16px; font-weight: 800; margin: 0 0 4px; }
+    .timer-desc { font-size: 13px; color: var(--muted); margin: 0 0 12px; line-height: 1.4; }
+
+    .btn-teal {
+      border: none; border-radius: 14px; padding: 12px 14px;
+      font-size: 14px; font-weight: 700; background: var(--teal); color: #ffffff; cursor: pointer;
+    }
+    .btn-yellow {
+      border: none; border-radius: 14px; padding: 12px 14px;
+      font-size: 14px; font-weight: 700; background: var(--yellow); color: #2b2106; cursor: pointer;
+    }
+    .btn-soft {
+      border: 1px solid var(--border); background: var(--surface-soft);
+      color: var(--text); border-radius: 14px; padding: 11px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .btn-coral {
+      border: none; border-radius: 14px; padding: 12px 14px;
+      font-size: 14px; font-weight: 700; background: var(--coral); color: #ffffff; cursor: pointer;
+    }
+    .btn-danger-sm {
+      border: 1px solid #ffc9c9; background: var(--coral-soft); color: #a82828;
+      border-radius: 10px; padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .btn-edit-sm {
+      border: 1px solid var(--border); background: var(--surface); color: var(--teal-dark);
+      border-radius: 10px; padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
 
-    .tab-pane.active {
-      display: block;
+    .section-label { font-size: 15px; font-weight: 800; margin: 8px 0 10px; }
+
+    .status-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+    .status-tile {
+      border-radius: 22px; padding: 14px; text-align: left; cursor: pointer;
+      border: 1px solid #cbe3dc; background: var(--surface);
+      display: flex; flex-direction: column; min-height: 122px;
+      box-shadow: 0 6px 16px rgba(27, 42, 39, 0.05);
+    }
+    .tile-yellow { background: var(--yellow-soft); border-color: #f6dc93; }
+    .tile-coral { background: var(--coral-soft); border-color: #ffc9c9; }
+    .tile-teal { background: var(--mint-soft); border-color: #bfe2d8; }
+
+    .tile-icon {
+      width: 34px; height: 34px; border-radius: 11px; background: #ffffff;
+      display: flex; align-items: center; justify-content: center; font-size: 18px; margin-bottom: 10px;
+    }
+    .tile-title { font-size: 15px; font-weight: 800; margin-bottom: 4px; }
+    .tile-sub {
+      font-size: 12px; color: var(--muted); line-height: 1.35;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
 
-    /* Нижня панель навігації */
-    .dock-nav {
-      position: fixed;
-      left: 12px;
-      right: 12px;
-      bottom: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 8px 6px;
-      box-shadow: 0 10px 26px rgba(27, 42, 39, 0.12);
-      z-index: 50;
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    .field input, .field select {
+      width: 100%; background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: 12px; padding: 11px 12px; font-size: 14px; color: var(--text);
     }
 
-    .dock-btn {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 600;
+    .chips-row {
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      padding: 4px 2px;
-      border-radius: 14px;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 8px 0 12px;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    .dock-btn.active {
+    .chip-btn.active {
       background: var(--mint-soft);
+      border-color: var(--teal);
       color: var(--teal-dark);
-      font-weight: 800;
     }
+
+    .invite-box {
+      background: var(--surface-soft); border: 1px dashed #9fc5ba; border-radius: 14px;
+      padding: 11px 12px; font-size: 12px; color: var(--teal-dark); word-break: break-all; margin: 10px 0 12px;
+    }
+
+    .row-gap { display: flex; gap: 8px; }
+    .grid-2x2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+
+    .list-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 11px 12px; border-radius: 14px; background: var(--surface-soft);
+      border: 1px solid #e6f0ed; margin-top: 8px; font-size: 13px;
+    }
+    .list-row-main { font-weight: 700; }
+    .list-row-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .pill-active {
+      background: var(--mint-soft); color: var(--teal-dark); font-size: 11px;
+      font-weight: 700; padding: 4px 9px; border-radius: 999px; white-space: nowrap;
+    }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    .dock-nav {
+      position: fixed; left: 12px; right: 12px; bottom: 12px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+      display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 6px;
+      box-shadow: 0 10px 26px rgba(27, 42, 39, 0.12); z-index: 50;
+    }
+
+    .dock-btn {
+      background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 600;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      padding: 4px 2px; border-radius: 14px; cursor: pointer;
+    }
+    .dock-btn.active { background: var(--mint-soft); color: var(--teal-dark); font-weight: 800; }
 
     .toast {
-      position: fixed;
-      left: 50%;
-      bottom: 84px;
-      transform: translateX(-50%);
-      background: var(--teal-dark);
-      color: #ffffff;
-      padding: 10px 16px;
-      border-radius: 16px;
-      font-size: 13px;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-      z-index: 100;
-      max-width: 92%;
-      text-align: center;
-      box-shadow: 0 8px 20px rgba(27, 42, 39, 0.2);
+      position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%);
+      background: var(--teal-dark); color: #ffffff; padding: 10px 16px; border-radius: 16px;
+      font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none;
+      transition: opacity 0.2s ease; z-index: 100; max-width: 92%; text-align: center;
     }
-
-    .toast.show {
-      opacity: 1;
-    }
+    .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
@@ -449,20 +253,7 @@
   <main class="container">
     <!-- ГОЛОВНА -->
     <section id="tab-home" class="tab-pane active">
-      <div class="timer-card">
-        <div class="timer-badge-row">
-          <span class="tag-yellow">Контроль часу</span>
-        </div>
-        <div class="timer-heading" id="timerStatusText">Таймер активний: 00:20:00</div>
-        <div class="timer-desc">Бот надішле сповіщення про стан після завершення часу</div>
-        <button class="btn-teal" id="toggleTimerBtn" onclick="toggleWalkTimer()">
-          Я вже в безпеці — зупинити
-        </button>
-      </div>
-
-      <div class="section-label">
-        <span>Швидкі статуси</span>
-      </div>
+      <div class="section-label">Швидкі статуси</div>
       <div class="status-grid" id="statusesGrid"></div>
 
       <div class="card" style="margin-top:16px;">
@@ -476,29 +267,43 @@
           <label>Що отримають близькі в Telegram</label>
           <input type="text" id="customMessageInput" placeholder="Наприклад: Я вже вдома, все добре" />
         </div>
-        <button class="btn-soft" style="width:100%;" onclick="addCustomStatus()">Зберегти кнопку</button>
+        <button class="btn-soft" style="width:100%;" id="saveCustomBtn" type="button">Зберегти кнопку</button>
       </div>
 
       <div class="card">
         <div class="timer-heading">Останні події</div>
-        <div id="activityFeed">
-          <div class="timer-desc" style="margin-bottom:0;">Ще немає відправлених статусів за сьогодні.</div>
-        </div>
+        <div id="activityFeed"></div>
       </div>
     </section>
 
     <!-- ПРОГУЛЯНКА -->
     <section id="tab-walk" class="tab-pane">
       <div class="card">
-        <div class="timer-badge-row">
-          <span class="tag-yellow">Маршрут і час</span>
+        <span class="tag-yellow">Маршрут і час</span>
+        <div class="timer-heading" id="walkTimerHeading">Таймер прогулянки</div>
+        <div class="timer-desc" id="walkTimerSub">Оберіть тривалість. Час зберігається навіть при згортанні додатка.</div>
+        <div class="grid-2x2">
+          <button class="btn-soft" id="walk15Btn" type="button">15 хв</button>
+          <button class="btn-yellow" id="walk30Btn" type="button">30 хв</button>
+          <button class="btn-teal" id="walk60Btn" type="button">60 хв</button>
+          <button class="btn-soft" id="walk120Btn" type="button">2 години</button>
         </div>
-        <div class="timer-heading">Таймер прогулянки</div>
-        <div class="timer-desc">Оберіть тривалість. Час зберігається навіть якщо згорнути додаток.</div>
-        <div class="row-gap">
-          <button class="btn-yellow" onclick="startWalk(30)">30 хв</button>
-          <button class="btn-teal" onclick="startWalk(60)">60 хв</button>
+        <button class="btn-soft" style="width:100%; margin-top:10px;" id="stopWalkBtn" type="button">
+          Я вже в безпеці — зупинити таймер
+        </button>
+      </div>
+
+      <div class="card">
+        <span class="tag-yellow">Щоденна турбота</span>
+        <div class="timer-heading">Скільки разів на день питати, чи все добре?</div>
+        <div class="timer-desc">Оберіть зручну частоту нагадувань та збережіть налаштування.</div>
+        <div class="chips-row" id="dailyFreqChips">
+          <button class="chip-btn" data-freq="0" type="button">Вимкнено</button>
+          <button class="chip-btn active" data-freq="1" type="button">1 раз на день</button>
+          <button class="chip-btn" data-freq="2" type="button">2 рази на день</button>
+          <button class="chip-btn" data-freq="3" type="button">3 рази на день</button>
         </div>
+        <button class="btn-teal" style="width:100%;" id="saveDailyFreqBtn" type="button">Зберегти частоту</button>
       </div>
     </section>
 
@@ -506,39 +311,55 @@
     <section id="tab-contacts" class="tab-pane">
       <div class="card">
         <div class="timer-heading">Запросити близьких</div>
-        <div class="timer-desc">
-          Надішліть це посилання мамі, тату чи довіреній людині. Коли вони натиснуть «Start» у боті, вони з’являться у списку нижче.
-        </div>
-        <div class="invite-box" id="inviteLinkText">Завантаження посилання...</div>
+        <div class="timer-desc">Надішліть це посилання близькій людині. Після «Start» у боті вона з’явиться нижче.</div>
+        <div class="invite-box" id="inviteLinkText">Завантаження...</div>
         <div class="row-gap">
-          <button class="btn-teal" style="flex:1.4;" onclick="copyInviteLink()">Скопіювати запрошення</button>
-          <button class="btn-soft" onclick="loadContacts()">Оновити</button>
+          <button class="btn-teal" style="flex:1.4;" id="copyInviteBtn" type="button">Скопіювати запрошення</button>
+          <button class="btn-soft" id="refreshContactsBtn" type="button">Оновити</button>
         </div>
       </div>
 
       <div class="card">
         <div class="timer-heading">Прив’язані близькі</div>
-        <div id="contactsList">
-          <div class="timer-desc" style="margin-bottom:0;">Завантаження списку...</div>
-        </div>
+        <div class="timer-desc">Можете задати зрозуміле ім’я (наприклад, «Мама») або видалити контакт.</div>
+        <div id="contactsList"></div>
       </div>
     </section>
 
     <!-- КАМУФЛЯЖ -->
     <section id="tab-camo" class="tab-pane">
       <div class="card">
-        <div class="timer-badge-row">
-          <span class="tag-yellow">Повсякденна звичка</span>
-        </div>
+        <span class="tag-yellow">Повсякденна звичка</span>
         <div class="timer-heading">Камуфляжний режим</div>
-        <div class="timer-desc">Зовні виглядає як звичайна відмітка щоденної справи.</div>
+        <div class="timer-desc">Зовні виглядає як звичайна відмітка щоденної справи або запитання.</div>
+
+        <div class="field">
+          <label>Швидкі ідеї питань / звичок</label>
+          <div class="chips-row" id="camoPresets">
+            <button class="chip-btn" data-preset="Погодувати кота?" type="button">🐱 Погодувати кота?</button>
+            <button class="chip-btn" data-preset="Полити квіти?" type="button">🌿 Полити квіти?</button>
+            <button class="chip-btn" data-preset="Випити склянку води?" type="button">💧 Випити води?</button>
+            <button class="chip-btn" data-preset="Коротка розминка?" type="button">🧘 Коротка розминка?</button>
+          </div>
+        </div>
+
         <div class="field">
           <label>Текст питання або звички на екрані</label>
-          <input type="text" id="camoTitleInput" value="Погодувати кота?" oninput="saveCamoText()" />
+          <input type="text" id="camoTitleInput" value="Погодувати кота?" />
         </div>
-        <div class="row-gap" style="margin-top:12px;">
-          <button class="btn-teal" onclick="sendSafeCamo()">Безпечна дія</button>
-          <button class="btn-coral" onclick="sendSilentSos()">Тихий SOS</button>
+
+        <div class="field">
+          <label>Безпечний текст для близьких (при натисканні «Безпечна дія»)</label>
+          <input type="text" id="camoSafeMsgInput" value="Відмічено щоденну справу — все спокійно" />
+        </div>
+
+        <button class="btn-soft" style="width:100%; margin-bottom:10px;" id="saveCamoQuestionBtn" type="button">
+          Зберегти питання
+        </button>
+
+        <div class="row-gap">
+          <button class="btn-teal" style="flex:1;" id="safeCamoBtn" type="button">Безпечна дія</button>
+          <button class="btn-coral" id="silentSosBtn" type="button">Тихий SOS</button>
         </div>
       </div>
     </section>
@@ -547,312 +368,421 @@
   <div class="toast" id="toast"></div>
 
   <nav class="dock-nav">
-    <button class="dock-btn active" id="nav-home" onclick="switchTab('home')">
-      <span>🏠</span>
-      <span>Головна</span>
-    </button>
-    <button class="dock-btn" id="nav-walk" onclick="switchTab('walk')">
-      <span>⏱</span>
-      <span>Прогулянка</span>
-    </button>
-    <button class="dock-btn" id="nav-contacts" onclick="switchTab('contacts')">
-      <span>👥</span>
-      <span>Близькі</span>
-    </button>
-    <button class="dock-btn" id="nav-camo" onclick="switchTab('camo')">
-      <span>🎭</span>
-      <span>Камуфляж</span>
-    </button>
+    <button class="dock-btn active" data-tab="home" type="button"><span>🏠</span><span>Головна</span></button>
+    <button class="dock-btn" data-tab="walk" type="button"><span>⏱</span><span>Прогулянка</span></button>
+    <button class="dock-btn" data-tab="contacts" type="button"><span>👥</span><span>Близькі</span></button>
+    <button class="dock-btn" data-tab="camo" type="button"><span>🎭</span><span>Камуфляж</span></button>
   </nav>
 
   <script>
-    const WORKER_URL = "https://calm-tracker-api.sashastamarga.workers.dev";
+    (function () {
+     const WORKER_URL = "https://calm-tracker-api.sashastamarga.workers.dev";
     const BOT_USERNAME = "calmnearyou_bot";
+      const TIMER_KEY = "calm_timer_end_at";
+      const STATUSES_KEY = "calm_statuses_v2";
+      const FEED_KEY = "calm_feed_v1";
+      const CAMO_TITLE_KEY = "calm_camo_title";
+      const CAMO_SAFE_KEY = "calm_camo_safe_msg";
+      const DAILY_FREQ_KEY = "calm_daily_freq";
 
-    const tg = window.Telegram?.WebApp;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-    }
+      const DEFAULT_STATUSES = [
+        { icon: "🏡", label: "Я вдома", message: "Я вже вдома, все добре", cls: "" },
+        { icon: "📍", label: "Я на місці", message: "Безпечно дістався(-лася) до місця призначення", cls: "tile-yellow" },
+        { icon: "🚶", label: "Вийшов(-ла)", message: "Вийшов(-ла) з дому", cls: "tile-teal" },
+        { icon: "🏃", label: "На пробіжку", message: "Вийшов(-ла) на пробіжку / прогулянку", cls: "tile-coral" }
+      ];
+      const TILE_CLASSES = ["", "tile-yellow", "tile-teal", "tile-coral"];
 
-    const tgUser = tg?.initDataUnsafe?.user;
-    const currentUserId = tgUser?.id ? String(tgUser.id) : "";
-
-    const inviteLink = currentUserId
-      ? `https://t.me/${BOT_USERNAME}?start=link_${currentUserId}`
-      : `https://t.me/${BOT_USERNAME}`;
-
-    document.getElementById("userBadge").textContent = currentUserId
-      ? `ID: ${currentUserId}`
-      : "ID: тест";
-    document.getElementById("inviteLinkText").textContent = inviteLink;
-
-    // --- СТАТУСИ ТА КАСТОМНІ КНОПКИ ---
-    const DEFAULT_STATUSES = [
-      { icon: "🏡", label: "Я вдома", message: "Я вже вдома, все добре", style: "tile-mint" },
-      { icon: "📍", label: "Я на місці", message: "Безпечно дістався(-лася) до місця призначення", style: "tile-yellow" },
-      { icon: "🚶", label: "Вийшов(-ла)", message: "Вийшов(-ла) з дому", style: "tile-teal" },
-      { icon: "🏃", label: "На пробіжку", message: "Вийшов(-ла) на пробіжку / прогулянку", style: "tile-coral" },
-    ];
-
-    const TILE_STYLES = ["tile-mint", "tile-yellow", "tile-teal", "tile-coral"];
-
-    function loadStatuses() {
+      let currentUserId = "";
       try {
-        const saved = JSON.parse(localStorage.getItem("calm_statuses_v2") || "null");
-        if (Array.isArray(saved) && saved.length >= 4) return saved;
-      } catch {}
-      return DEFAULT_STATUSES;
-    }
+        const tg = window.Telegram && window.Telegram.WebApp;
+        if (tg) {
+          tg.ready();
+          tg.expand();
+          if (tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id) {
+            currentUserId = String(tg.initDataUnsafe.user.id);
+          }
+        }
+      } catch (e) {}
 
-    function renderStatuses() {
-      const list = loadStatuses();
-      const grid = document.getElementById("statusesGrid");
-      grid.innerHTML = "";
-      list.forEach((item, idx) => {
-        const styleClass = item.style || TILE_STYLES[idx % TILE_STYLES.length];
-        const btn = document.createElement("button");
-        btn.className = `status-tile ${styleClass}`;
-        btn.onclick = () => sendStatus(item.label, item.message);
-        btn.innerHTML = `
-          <div class="tile-icon">${item.icon || "💬"}</div>
-          <div class="tile-title">${escapeHtml(item.label)}</div>
-          <div class="tile-sub">Надішле: «${escapeHtml(item.message)}»</div>
-        `;
-        grid.appendChild(btn);
+      const inviteLink = currentUserId
+        ? "https://t.me/" + BOT_USERNAME + "?start=link_" + currentUserId
+        : "https://t.me/" + BOT_USERNAME;
+
+      document.getElementById("userBadge").textContent = currentUserId ? "ID: " + currentUserId : "ID: тест";
+      document.getElementById("inviteLinkText").textContent = inviteLink;
+
+      function esc(s) {
+        return String(s || "")
+          .replace(/&/g, "&")
+          .replace(/</g, "<")
+          .replace(/>/g, ">")
+          .replace(/"/g, """);
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const toast = document.getElementById("toast");
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
+      }
+
+      function switchTab(tabName) {
+        document.querySelectorAll(".tab-pane").forEach((p) => p.classList.remove("active"));
+        document.querySelectorAll(".dock-btn").forEach((b) => b.classList.remove("active"));
+        const pane = document.getElementById("tab-" + tabName);
+        const btn = document.querySelector('.dock-btn[data-tab="' + tabName + '"]');
+        if (pane) pane.classList.add("active");
+        if (btn) btn.classList.add("active");
+        if (tabName === "contacts") loadContacts();
+      }
+
+      document.querySelectorAll(".dock-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
       });
-    }
 
-    function addCustomStatus() {
-      const label = document.getElementById("customLabelInput").value.trim();
-      const message = document.getElementById("customMessageInput").value.trim();
-      if (!label || !message) {
-        showToast("Заповніть обидва поля");
-        return;
+      // --- СТАТУСИ ---
+      function getStatuses() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(STATUSES_KEY) || "null");
+          if (Array.isArray(parsed) && parsed.length >= 4) return parsed;
+        } catch (e) {}
+        return DEFAULT_STATUSES.slice();
       }
-      const list = loadStatuses();
-      list.push({
-        icon: "💬",
-        label,
-        message,
-        style: TILE_STYLES[list.length % TILE_STYLES.length],
-      });
-      localStorage.setItem("calm_statuses_v2", JSON.stringify(list));
-      document.getElementById("customLabelInput").value = "";
-      document.getElementById("customMessageInput").value = "";
-      renderStatuses();
-      showToast("Кнопку додано");
-    }
 
-    // --- ТАЙМЕР ---
-    const TIMER_KEY = "calm_timer_end_at";
-
-    function getTimerEndAt() {
-      const raw = localStorage.getItem(TIMER_KEY);
-      if (raw !== null) return Number(raw) || 0;
-      const initialEnd = Date.now() + 20 * 60 * 1000;
-      localStorage.setItem(TIMER_KEY, String(initialEnd));
-      return initialEnd;
-    }
-
-    function formatTime(sec) {
-      const safeSec = Math.max(0, Math.floor(sec));
-      const h = String(Math.floor(safeSec / 3600)).padStart(2, "0");
-      const m = String(Math.floor((safeSec % 3600) / 60)).padStart(2, "0");
-      const s = String(safeSec % 60).padStart(2, "0");
-      return `${h}:${m}:${s}`;
-    }
-
-    function renderTimer() {
-      const endAt = getTimerEndAt();
-      const el = document.getElementById("timerStatusText");
-      const btn = document.getElementById("toggleTimerBtn");
-
-      if (endAt > Date.now()) {
-        const leftSec = Math.ceil((endAt - Date.now()) / 1000);
-        el.textContent = `Таймер активний: ${formatTime(leftSec)}`;
-        btn.textContent = "Я вже в безпеці — зупинити";
-      } else {
-        el.textContent = "Таймер зупинено";
-        btn.textContent = "Запустити таймер знову";
+      function renderStatuses() {
+        const grid = document.getElementById("statusesGrid");
+        if (!grid) return;
+        const list = getStatuses();
+        grid.innerHTML = "";
+        list.forEach((item, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "status-tile " + (item.cls || TILE_CLASSES[idx % TILE_CLASSES.length]);
+          btn.innerHTML =
+            '<div class="tile-icon">' + esc(item.icon || "💬") + "</div>" +
+            '<div class="tile-title">' + esc(item.label) + "</div>" +
+            '<div class="tile-sub">Надішле: «' + esc(item.message) + "»</div>";
+          btn.addEventListener("click", () => sendStatus(item.label, item.message));
+          grid.appendChild(btn);
+        });
       }
-    }
 
-    function startWalk(minutes) {
-      const endAt = Date.now() + minutes * 60 * 1000;
-      localStorage.setItem(TIMER_KEY, String(endAt));
-      renderTimer();
-      switchTab("home");
-      dispatchToBot({ type: "walk_timer_start", durationMinutes: minutes }, `Таймер на ${minutes} хв`);
-    }
-
-    function toggleWalkTimer() {
-      const endAt = getTimerEndAt();
-      if (endAt > Date.now()) {
-        localStorage.setItem(TIMER_KEY, "0");
-        renderTimer();
-        dispatchToBot({ type: "walk_timer_stop" }, "Таймер зупинено");
-      } else {
-        startWalk(30);
-      }
-    }
-
-    setInterval(renderTimer, 1000);
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) renderTimer();
-    });
-
-    // --- КАМУФЛЯЖ ---
-    function saveCamoText() {
-      const val = document.getElementById("camoTitleInput").value;
-      localStorage.setItem("calm_camo_title", val);
-    }
-
-    function loadCamoText() {
-      const saved = localStorage.getItem("calm_camo_title");
-      if (saved !== null) document.getElementById("camoTitleInput").value = saved;
-    }
-
-    function sendSafeCamo() {
-      const title = document.getElementById("camoTitleInput").value.trim() || "Звичка";
-      sendStatus(title, `Відмічено: ${title} (все спокійно)`);
-    }
-
-    function sendSilentSos() {
-      dispatchToBot({ type: "silent_sos" }, "Тихий SOS");
-    }
-
- // --- СПИСОК ПОДІЙ ---
-    function addFeedEntry(title, recipientsText) {
-      const now = new Date().toLocaleTimeString("uk-UA", { hour: "2-digit", minute: "2-digit" });
-      const items = JSON.parse(localStorage.getItem("calm_feed_v1") || "[]");
-      items.unshift({ title, recipientsText, time: now });
-      localStorage.setItem("calm_feed_v1", JSON.stringify(items.slice(0, 6)));
-      renderFeed();
-    }
-
-    function renderFeed() {
-      const box = document.getElementById("activityFeed");
-      const items = JSON.parse(localStorage.getItem("calm_feed_v1") || "[]");
-      if (items.length === 0) {
-        box.innerHTML = `<div class="timer-desc" style="margin-bottom:0;">Ще немає відправлених статусів.</div>`;
-        return;
-      }
-      box.innerHTML = items
-        .map(
-          (it) => `
-        <div class="list-row">
-          <div>
-            <div class="list-row-main">${escapeHtml(it.title)}</div>
-            <div class="list-row-meta">Кому: ${escapeHtml(it.recipientsText)} · ${escapeHtml(it.time)}</div>
-          </div>
-          <span class="pill-active">Надіслано</span>
-        </div>`
-        )
-        .join("");
-    }
-
-    // --- БЛИЗЬКІ ТА ВІДПРАВКА ---
-    async function loadContacts() {
-      const box = document.getElementById("contactsList");
-      if (!currentUserId) {
-        box.innerHTML = `<div class="timer-desc" style="margin-bottom:0;">Відкрийте додаток у Telegram, щоб побачити список близьких.</div>`;
-        return;
-      }
-      try {
-        const res = await fetch(`${WORKER_URL}/contacts?userId=${encodeURIComponent(currentUserId)}`);
-        const data = await res.json();
-        const contacts = data.contacts || [];
-        if (contacts.length === 0) {
-          box.innerHTML = `<div class="timer-desc" style="margin-bottom:0;">Поки ніхто не прив’язаний. Надішліть посилання-запрошення вище.</div>`;
+      document.getElementById("saveCustomBtn").addEventListener("click", () => {
+        const label = document.getElementById("customLabelInput").value.trim();
+        const message = document.getElementById("customMessageInput").value.trim();
+        if (!label || !message) {
+          showToast("Заповніть обидва поля");
           return;
         }
-        box.innerHTML = contacts
-          .map(
-            (c) => `
-          <div class="list-row">
-            <div class="list-row-main">👤 ${escapeHtml(c.name)}</div>
-            <span class="pill-active">Прив’язано</span>
-          </div>`
-          )
-          .join("");
-      } catch {
-        box.innerHTML = `<div class="timer-desc" style="margin-bottom:0;">Не вдалося завантажити список.</div>`;
-      }
-    }
-
-    async function dispatchToBot(payload, feedTitle = "Подія") {
-      try {
-        const res = await fetch(WORKER_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            ...payload,
-            userId: currentUserId,
-          }),
+        const list = getStatuses();
+        list.push({
+          icon: "💬",
+          label,
+          message,
+          cls: TILE_CLASSES[list.length % TILE_CLASSES.length]
         });
-        const data = await res.json();
-        if (data.ok) {
-          const names = Array.isArray(data.recipientNames) && data.recipientNames.length > 0
-            ? data.recipientNames.join(", ")
-            : "прив'язаним близьким";
-          showToast(`Надіслано для: ${names}`);
-          addFeedEntry(feedTitle, names);
-        } else {
-          showToast(
-            data.error === "No linked trusted contacts"
-              ? "Спочатку прив’яжіть близького у вкладці «Близькі»"
-              : "Не вдалося надіслати"
-          );
+        try { localStorage.setItem(STATUSES_KEY, JSON.stringify(list)); } catch (e) {}
+        document.getElementById("customLabelInput").value = "";
+        document.getElementById("customMessageInput").value = "";
+        renderStatuses();
+        showToast("Кнопку додано");
+      });
+
+      // --- ТАЙМЕР ПРОГУЛЯНКИ ---
+      function getEndAt() {
+        try {
+          const raw = localStorage.getItem(TIMER_KEY);
+          return raw ? Number(raw) || 0 : 0;
+        } catch (e) {
+          return 0;
         }
-      } catch {
-        showToast("Помилка з'єднання з сервером");
       }
-    }
 
-    function sendStatus(label, message) {
-      showToast(`Відправляємо: ${label}...`);
-      dispatchToBot({ type: "status", label, message }, label);
-    }
+      function setEndAt(val) {
+        try { localStorage.setItem(TIMER_KEY, String(val)); } catch (e) {}
+      }
 
-    function switchTab(tabName) {
-      document.querySelectorAll(".tab-pane").forEach((s) => s.classList.remove("active"));
-      document.querySelectorAll(".dock-btn").forEach((b) => b.classList.remove("active"));
-      document.getElementById(`tab-${tabName}`).classList.add("active");
-      document.getElementById(`nav-${tabName}`).classList.add("active");
-      if (tabName === "contacts") loadContacts();
-    }
+      function fmt(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const h = String(Math.floor(s / 3600)).padStart(2, "0");
+        const m = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
+        const r = String(s % 60).padStart(2, "0");
+        return h + ":" + m + ":" + r;
+      }
 
-    function showToast(msg) {
-      const toast = document.getElementById("toast");
-      toast.textContent = msg;
-      toast.classList.add("show");
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
-    }
+      function renderWalkTimer() {
+        const endAt = getEndAt();
+        const heading = document.getElementById("walkTimerHeading");
+        if (!heading) return;
+        if (endAt > Date.now()) {
+          const left = Math.ceil((endAt - Date.now()) / 1000);
+          heading.textContent = "Таймер активний: " + fmt(left);
+        } else {
+          heading.textContent = "Таймер прогулянки";
+        }
+      }
 
-    async function copyInviteLink() {
+      function startWalk(mins) {
+        setEndAt(Date.now() + mins * 60 * 1000);
+        renderWalkTimer();
+        dispatchToBot({ type: "walk_timer_start", durationMinutes: mins }, "Таймер на " + mins + " хв");
+      }
+
+      document.getElementById("walk15Btn").addEventListener("click", () => startWalk(15));
+      document.getElementById("walk30Btn").addEventListener("click", () => startWalk(30));
+      document.getElementById("walk60Btn").addEventListener("click", () => startWalk(60));
+      document.getElementById("walk120Btn").addEventListener("click", () => startWalk(120));
+
+      document.getElementById("stopWalkBtn").addEventListener("click", () => {
+        setEndAt(0);
+        renderWalkTimer();
+        dispatchToBot({ type: "walk_timer_stop" }, "Таймер зупинено");
+      });
+
+      setInterval(renderWalkTimer, 1000);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) renderWalkTimer();
+      });
+
+      // --- ЧАСТОТА ЩОДЕННИХ ПИТАНЬ ---
+      let selectedFreq = "1";
       try {
-        await navigator.clipboard.writeText(inviteLink);
-        showToast("Посилання-запрошення скопійовано");
-      } catch {
-        showToast("Скопіюйте посилання з поля вище");
+        const savedFreq = localStorage.getItem(DAILY_FREQ_KEY);
+        if (savedFreq !== null) selectedFreq = savedFreq;
+      } catch (e) {}
+
+      function syncFreqChips() {
+        document.querySelectorAll("#dailyFreqChips .chip-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-freq") === selectedFreq);
+        });
       }
-    }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
+      document.querySelectorAll("#dailyFreqChips .chip-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedFreq = btn.getAttribute("data-freq") || "1";
+          syncFreqChips();
+        });
+      });
 
-    loadCamoText();
-    renderStatuses();
-    renderTimer();
-    renderFeed();
-    loadContacts();
+      document.getElementById("saveDailyFreqBtn").addEventListener("click", () => {
+        try { localStorage.setItem(DAILY_FREQ_KEY, selectedFreq); } catch (e) {}
+        const label = selectedFreq === "0" ? "Вимкнено" : selectedFreq + " раз(и) на день";
+        showToast("Збережено: " + label);
+        dispatchToBot({ type: "daily_check_pref", frequency: Number(selectedFreq), frequencyLabel: label }, "Налаштування: " + label);
+      });
+
+      // --- КАМУФЛЯЖ ---
+      const camoTitleInput = document.getElementById("camoTitleInput");
+      const camoSafeMsgInput = document.getElementById("camoSafeMsgInput");
+
+      try {
+        const t = localStorage.getItem(CAMO_TITLE_KEY);
+        const m = localStorage.getItem(CAMO_SAFE_KEY);
+        if (t !== null && camoTitleInput) camoTitleInput.value = t;
+        if (m !== null && camoSafeMsgInput) camoSafeMsgInput.value = m;
+      } catch (e) {}
+
+      document.querySelectorAll("#camoPresets .chip-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const preset = btn.getAttribute("data-preset") || "";
+          if (camoTitleInput && preset) camoTitleInput.value = preset;
+        });
+      });
+
+      document.getElementById("saveCamoQuestionBtn").addEventListener("click", () => {
+        const title = (camoTitleInput && camoTitleInput.value.trim()) || "Погодувати кота?";
+        const safeMsg = (camoSafeMsgInput && camoSafeMsgInput.value.trim()) || "Відмічено щоденну справу — все спокійно";
+        try {
+          localStorage.setItem(CAMO_TITLE_KEY, title);
+          localStorage.setItem(CAMO_SAFE_KEY, safeMsg);
+        } catch (e) {}
+        showToast("Питання збережено");
+      });
+
+      document.getElementById("safeCamoBtn").addEventListener("click", () => {
+        const title = (camoTitleInput && camoTitleInput.value.trim()) || "Звичка";
+        const safeMsg = (camoSafeMsgInput && camoSafeMsgInput.value.trim()) || ("Відмічено: " + title + " (все спокійно)");
+        sendStatus(title, safeMsg);
+      });
+
+      document.getElementById("silentSosBtn").addEventListener("click", () => {
+        dispatchToBot({ type: "silent_sos" }, "Тихий SOS");
+      });
+
+      // --- ЖУРНАЛ ПОДІЙ ---
+      function renderFeed() {
+        const box = document.getElementById("activityFeed");
+        if (!box) return;
+        let items = [];
+        try { items = JSON.parse(localStorage.getItem(FEED_KEY) || "[]"); } catch (e) {}
+        if (!items.length) {
+          box.innerHTML = '<div class="timer-desc" style="margin-bottom:0;">Ще немає відправлених статусів.</div>';
+          return;
+        }
+        box.innerHTML = items.map((it) =>
+          '<div class="list-row"><div><div class="list-row-main">' + esc(it.title) +
+          '</div><div class="list-row-meta">Кому: ' + esc(it.recipientsText) + " · " + esc(it.time) +
+          '</div></div><span class="pill-active">Надіслано</span></div>'
+        ).join("");
+      }
+
+      function addFeedEntry(title, recipientsText) {
+        const time = new Date().toLocaleTimeString("uk-UA", { hour: "2-digit", minute: "2-digit" });
+        let items = [];
+        try { items = JSON.parse(localStorage.getItem(FEED_KEY) || "[]"); } catch (e) {}
+        items.unshift({ title, recipientsText, time });
+        try { localStorage.setItem(FEED_KEY, JSON.stringify(items.slice(0, 6))); } catch (e) {}
+        renderFeed();
+      }
+
+      // --- БЛИЗЬКІ: ІМ'Я ТА ВИДАЛЕННЯ ---
+      function renderContactsList(contacts) {
+        const box = document.getElementById("contactsList");
+        if (!box) return;
+        if (!contacts.length) {
+          box.innerHTML = '<div class="timer-desc" style="margin-bottom:0;">Поки ніхто не прив’язаний. Надішліть запрошення вище.</div>';
+          return;
+        }
+
+        box.innerHTML = "";
+        contacts.forEach((c) => {
+          const row = document.createElement("div");
+          row.className = "list-row";
+
+          const info = document.createElement("div");
+          info.innerHTML =
+            '<div class="list-row-main">👤 ' + esc(c.name) + '</div>' +
+            '<div class="list-row-meta">ID: ' + esc(c.chatId) + ' · Прив’язано</div>';
+
+          const actions = document.createElement("div");
+          actions.style.display = "flex";
+          actions.style.gap = "6px";
+
+          const renameBtn = document.createElement("button");
+          renameBtn.type = "button";
+          renameBtn.className = "btn-edit-sm";
+          renameBtn.textContent = "Ім’я";
+          renameBtn.addEventListener("click", async () => {
+            const nextName = prompt("Введіть ім’я для контакту (наприклад, Мама):", c.name);
+            if (!nextName || !nextName.trim()) return;
+            try {
+              const r = await fetch(WORKER_URL + "/contacts/rename", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  userId: currentUserId,
+                  chatId: c.chatId,
+                  name: nextName.trim()
+                })
+              });
+              const d = await r.json();
+              if (d && d.ok) {
+                renderContactsList(d.contacts || []);
+                showToast("Ім’я збережено");
+              }
+            } catch (e) {
+              showToast("Не вдалося змінити ім’я");
+            }
+          });
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn-danger-sm";
+          delBtn.textContent = "Видалити";
+          delBtn.addEventListener("click", async () => {
+            try {
+              const r = await fetch(WORKER_URL + "/contacts/delete", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  userId: currentUserId,
+                  chatId: c.chatId
+                })
+              });
+              const d = await r.json();
+              if (d && d.ok) {
+                renderContactsList(d.contacts || []);
+                showToast("Контакт видалено");
+              }
+            } catch (e) {
+              showToast("Не вдалося видалити");
+            }
+          });
+
+          actions.appendChild(renameBtn);
+          actions.appendChild(delBtn);
+          row.appendChild(info);
+          row.appendChild(actions);
+          box.appendChild(row);
+        });
+      }
+
+      async function loadContacts() {
+        const box = document.getElementById("contactsList");
+        if (!box) return;
+        if (!currentUserId) {
+          box.innerHTML = '<div class="timer-desc" style="margin-bottom:0;">Відкрийте додаток у Telegram, щоб побачити близьких.</div>';
+          return;
+        }
+        try {
+          const res = await fetch(WORKER_URL + "/contacts?userId=" + encodeURIComponent(currentUserId));
+          const data = await res.json();
+          renderContactsList((data && data.contacts) || []);
+        } catch (e) {
+          box.innerHTML = '<div class="timer-desc" style="margin-bottom:0;">Не вдалося завантажити список.</div>';
+        }
+      }
+
+      async function dispatchToBot(payload, feedTitle) {
+        try {
+          const res = await fetch(WORKER_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(Object.assign({}, payload, { userId: currentUserId }))
+          });
+          const data = await res.json();
+          if (data && data.ok) {
+            const names = Array.isArray(data.recipientNames) && data.recipientNames.length
+              ? data.recipientNames.join(", ")
+              : "прив'язаним близьким";
+            showToast("Надіслано для: " + names);
+            addFeedEntry(feedTitle || "Подія", names);
+          } else {
+            showToast(data && data.error === "No linked trusted contacts"
+              ? "Спочатку прив’яжіть близького у вкладці «Близькі»"
+              : "Не вдалося надіслати");
+          }
+        } catch (e) {
+          showToast("Помилка з'єднання з сервером");
+        }
+      }
+
+      function sendStatus(label, message) {
+        showToast("Відправляємо: " + label + "...");
+        dispatchToBot({ type: "status", label, message }, label);
+      }
+
+      document.getElementById("refreshContactsBtn").addEventListener("click", loadContacts);
+
+      document.getElementById("copyInviteBtn").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(inviteLink);
+          showToast("Посилання-запрошення скопійовано");
+        } catch (e) {
+          showToast("Скопіюйте посилання з поля вище");
+        }
+      });
+
+      syncFreqChips();
+      renderStatuses();
+      renderWalkTimer();
+      renderFeed();
+      loadContacts();
+    })();
   </script>
 </body>
 </html>
