@@ -843,7 +843,8 @@
         { icon: "🏃", label: "На пробіжку", message: "Вийшов(-ла) на пробіжку / прогулянку" }
       ];
 
-      let currentUserId = "";
+    let currentUserId = "";
+      let currentUserName = "";
       let isInsideTelegram = false;
 
       try {
@@ -852,7 +853,9 @@
           tg.ready();
           tg.expand();
           if (tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id) {
-            currentUserId = String(tg.initDataUnsafe.user.id);
+            const u = tg.initDataUnsafe.user;
+            currentUserId = String(u.id);
+            currentUserName = [u.first_name, u.last_name].filter(Boolean).join(" ") || u.username || "";
             isInsideTelegram = true;
             localStorage.setItem(USER_ID_KEY, currentUserId);
           }
@@ -1343,8 +1346,7 @@
           const res = await fetch(WORKER_URL, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(Object.assign({}, payload, { userId: currentUserId }))
-          });
+body: JSON.stringify(Object.assign({}, payload, { userId: currentUserId, senderName: currentUserName }))          });
           const data = await res.json();
           if (data && data.ok) {
             const names = Array.isArray(data.recipientNames) && data.recipientNames.length
