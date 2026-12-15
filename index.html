@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maxтаймimum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#156651" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -1069,8 +1069,9 @@
         switchTab("home");
       });
 
-      // --- КРУГЛИЙ ТАЙМЕР ПРОГУЛЯНКИ ---
+  // --- КРУГЛИЙ ТАЙМЕР ПРОГУЛЯНКИ ---
       let selectedWalkMins = 30;
+      let walkExpiredPromptShown = false;
 
       function getEndAt() {
         try { return Number(localStorage.getItem(TIMER_END_KEY)) || 0; } catch (e) { return 0; }
@@ -1088,6 +1089,64 @@
         return h > 0 ? h + ":" + m + ":" + r : m + ":" + r;
       }
 
+      function playAlertTone() {
+        try {
+          if (navigator.vibrate) navigator.vibrate([300, 150, 300]);
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(880, ctx.currentTime);
+          gain.gain.setValueAtTime(0.15, ctx.currentTime);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.45);
+        } catch (e) {}
+      }
+
+      function ensureWalkCheckBox() {
+        let box = document.getElementById("walkCheckBox");
+        if (box) return box;
+        const walkCard = document.querySelector("#tab-walk .card");
+        if (!walkCard) return null;
+        box = document.createElement("div");
+        box.id = "walkCheckBox";
+        box.style.cssText =
+          "display:none;margin-top:12px;padding:12px;border-radius:14px;" +
+          "background:#fef3c7;border:1px solid #f59e0b;color:#78350f;";
+        box.innerHTML =
+          '<div style="font-weight:800;font-size:14px;margin-bottom:4px;">Час прогулянки вийшов — чи все добре?</div>' +
+          '<div style="font-size:12px;margin-bottom:10px;">Підтвердьте, що ви в безпеці, або надішліть сповіщення близьким.</div>' +
+          '<div style="display:flex;gap:8px;">' +
+            '<button type="button" class="btn-primary" id="walkSafeConfirmBtn" style="padding:10px;font-size:13px;">✓ Так, я в безпеці</button>' +
+            '<button type="button" class="btn-subtle-danger" id="walkSendOverdueBtn" style="padding:10px;font-size:13px;">Сповістити близьких</button>' +
+          "</div>";
+        walkCard.appendChild(box);
+
+        document.getElementById("walkSafeConfirmBtn").addEventListener("click", () => {
+          box.style.display = "none";
+          walkExpiredPromptShown = false;
+          try { localStorage.setItem(TIMER_END_KEY, "0"); } catch (e) {}
+          renderWalkTimer();
+          dispatchToBot({ type: "walk_timer_stop" }, "Я в безпеці — таймер зупинено");
+        });
+
+        document.getElementById("walkSendOverdueBtn").addEventListener("click", () => {
+          box.style.display = "none";
+          try { localStorage.setItem(TIMER_END_KEY, "0"); } catch (e) {}
+          renderWalkTimer();
+          dispatchToBot(
+            { type: "walk_timer_overdue", durationMinutes: selectedWalkMins },
+            "Час прогулянки вийшов — надіслано близьким"
+          );
+        });
+
+        return box;
+      }
+
       function renderWalkTimer() {
         const endAt = getEndAt();
         const digits = document.getElementById("timerDigits");
@@ -1095,8 +1154,11 @@
         const ring = document.getElementById("timerRing");
         const badge = document.getElementById("walkStateBadge");
         const mainBtn = document.getElementById("walkMainBtn");
+        const checkBox = ensureWalkCheckBox();
 
         if (endAt > Date.now()) {
+          walkExpiredPromptShown = false;
+          if (checkBox) checkBox.style.display = "none";
           const left = Math.ceil((endAt - Date.now()) / 1000);
           const total = getTotalSec();
           const pct = Math.max(0, Math.min(100, (left / total) * 100));
@@ -1105,7 +1167,21 @@
           ring.style.setProperty("--progress", pct + "%");
           badge.textContent = "Активний";
           mainBtn.textContent = "✓ Я в безпеці — зупинити";
+        } else if (endAt > 0 && endAt <= Date.now()) {
+          // Час щойно вийшов
+          digits.textContent = "00:00";
+          caption.textContent = "час вийшов";
+          ring.style.setProperty("--progress", "0%");
+          badge.textContent = "Перевірка";
+          mainBtn.textContent = "▶ Почати заново";
+          if (checkBox) checkBox.style.display = "block";
+          if (!walkExpiredPromptShown) {
+            walkExpiredPromptShown = true;
+            playAlertTone();
+            showToast("Час прогулянки вийшов — перевірте статус!");
+          }
         } else {
+          if (checkBox) checkBox.style.display = "none";
           digits.textContent = fmtMMSS(selectedWalkMins * 60);
           caption.textContent = "хвилин обрано";
           ring.style.setProperty("--progress", "100%");
@@ -1119,23 +1195,33 @@
           document.querySelectorAll("#walkPresets .preset-pill").forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
           selectedWalkMins = Number(btn.getAttribute("data-mins")) || 30;
-          if (getEndAt() <= Date.now()) renderWalkTimer();
+          if (getEndAt() <= Date.now()) {
+            try { localStorage.setItem(TIMER_END_KEY, "0"); } catch (e) {}
+            renderWalkTimer();
+          }
         });
       });
 
       document.getElementById("walkMainBtn").addEventListener("click", () => {
-        if (getEndAt() > Date.now()) {
+        const endAt = getEndAt();
+        if (endAt > Date.now()) {
           try { localStorage.setItem(TIMER_END_KEY, "0"); } catch (e) {}
+          walkExpiredPromptShown = false;
           renderWalkTimer();
           dispatchToBot({ type: "walk_timer_stop" }, "Прогулянку завершено");
         } else {
           const totalSec = selectedWalkMins * 60;
+          const nextEndAt = Date.now() + totalSec * 1000;
+          walkExpiredPromptShown = false;
           try {
-            localStorage.setItem(TIMER_END_KEY, String(Date.now() + totalSec * 1000));
+            localStorage.setItem(TIMER_END_KEY, String(nextEndAt));
             localStorage.setItem(TIMER_TOTAL_KEY, String(totalSec));
           } catch (e) {}
           renderWalkTimer();
-          dispatchToBot({ type: "walk_timer_start", durationMinutes: selectedWalkMins }, "Прогулянка на " + selectedWalkMins + " хв");
+          dispatchToBot(
+            { type: "walk_timer_start", durationMinutes: selectedWalkMins, endAt: nextEndAt },
+            "Прогулянка на " + selectedWalkMins + " хв"
+          );
         }
       });
 
