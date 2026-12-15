@@ -159,6 +159,40 @@
       overflow: hidden;
     }
 
+    .tile-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .tile-actions {
+      display: flex;
+      gap: 4px;
+    }
+
+    .tile-mini-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .tile-mini-btn.del:hover {
+      background: var(--coral-soft);
+      border-color: #f5c6c6;
+      color: #a63232;
+    }
+
     /* Кнопка "+ Додати власний статус" на всю ширину */
     .add-custom-banner {
       width: 100%;
@@ -893,13 +927,57 @@
       document.getElementById("openAddScreenBtn").addEventListener("click", () => switchTab("add"));
       document.getElementById("backFromAddBtn").addEventListener("click", () => switchTab("home"));
 
-      // --- СТАТУСИ ---
+      // --- СТАТУСИ (З РЕДАГУВАННЯМ ТА ВИДАЛЕННЯМ БУДЬ-ЯКОЇ КНОПКИ) ---
+      let editingStatusIndex = null;
+
       function getStatuses() {
         try {
-          const parsed = JSON.parse(localStorage.getItem(STATUSES_KEY) || "null");
-          if (Array.isArray(parsed) && parsed.length >= 4) return parsed;
+          const raw = localStorage.getItem(STATUSES_KEY);
+          if (raw !== null) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) return parsed;
+          }
         } catch (e) {}
         return DEFAULT_STATUSES.slice();
+      }
+
+      function saveStatusesList(list) {
+        try {
+          localStorage.setItem(STATUSES_KEY, JSON.stringify(list));
+        } catch (e) {}
+      }
+
+      function setPickedIcon(icon) {
+        pickedIcon = icon || "🏡";
+        document.querySelectorAll("#iconPicker .icon-opt").forEach((b) => {
+          b.classList.toggle("active", b.getAttribute("data-icon") === pickedIcon);
+        });
+      }
+
+      function openAddOrEditStatus(index) {
+        const list = getStatuses();
+        const titleEl = document.querySelector("#tab-add .page-title");
+        const saveBtn = document.getElementById("saveCustomBtn");
+        const labelInput = document.getElementById("customLabelInput");
+        const msgInput = document.getElementById("customMessageInput");
+
+        if (typeof index === "number" && list[index]) {
+          editingStatusIndex = index;
+          const item = list[index];
+          if (titleEl) titleEl.textContent = "Редагувати кнопку";
+          if (saveBtn) saveBtn.textContent = "Зберегти зміни";
+          labelInput.value = item.label || "";
+          msgInput.value = item.message || "";
+          setPickedIcon(item.icon || "🏡");
+        } else {
+          editingStatusIndex = null;
+          if (titleEl) titleEl.textContent = "Нова кнопка";
+          if (saveBtn) saveBtn.textContent = "Зберегти кнопку статусу";
+          labelInput.value = "";
+          msgInput.value = "";
+          setPickedIcon("🏡");
+        }
+        switchTab("add");
       }
 
       function renderStatuses() {
@@ -907,27 +985,62 @@
         if (!grid) return;
         const list = getStatuses();
         grid.innerHTML = "";
-        list.forEach((item) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "status-tile";
-          btn.innerHTML =
-            '<div class="tile-badge">' + esc(item.icon || "💬") + "</div>" +
+
+        if (!list.length) {
+          grid.innerHTML =
+            '<div class="card" style="grid-column: 1 / -1; margin-bottom: 0;">' +
+            '<div class="card-title">Кнопок поки немає</div>' +
+            '<div class="card-sub" style="margin-bottom:0;">Натисніть «Додати власну кнопку» нижче, щоб створити безпечні для маскування відмітки.</div>' +
+            "</div>";
+          return;
+        }
+
+        list.forEach((item, idx) => {
+          const tile = document.createElement("div");
+          tile.className = "status-tile";
+          tile.setAttribute("role", "button");
+          tile.setAttribute("tabindex", "0");
+
+          tile.innerHTML =
+            '<div class="tile-top-row">' +
+              '<div class="tile-badge" style="margin-bottom:0;">' + esc(item.icon || "💬") + "</div>" +
+              '<div class="tile-actions">' +
+                '<button type="button" class="tile-mini-btn edit" title="Змінити">✎</button>' +
+                '<button type="button" class="tile-mini-btn del" title="Видалити">✕</button>' +
+              "</div>" +
+            "</div>" +
             '<div class="tile-title">' + esc(item.label) + "</div>" +
             '<div class="tile-desc">' + esc(item.message) + "</div>";
-          btn.addEventListener("click", () => sendStatus(item.label, item.message));
-          grid.appendChild(btn);
+
+          tile.addEventListener("click", () => sendStatus(item.label, item.message));
+
+          const editBtn = tile.querySelector(".tile-mini-btn.edit");
+          editBtn.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            openAddOrEditStatus(idx);
+          });
+
+          const delBtn = tile.querySelector(".tile-mini-btn.del");
+          delBtn.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            const updated = getStatuses().filter((_, i) => i !== idx);
+            saveStatusesList(updated);
+            renderStatuses();
+            showToast("Кнопку видалено");
+          });
+
+          grid.appendChild(tile);
         });
       }
 
       let pickedIcon = "🏡";
       document.querySelectorAll("#iconPicker .icon-opt").forEach((btn) => {
         btn.addEventListener("click", () => {
-          document.querySelectorAll("#iconPicker .icon-opt").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          pickedIcon = btn.getAttribute("data-icon") || "🏡";
+          setPickedIcon(btn.getAttribute("data-icon") || "🏡");
         });
       });
+
+      document.getElementById("openAddScreenBtn").addEventListener("click", () => openAddOrEditStatus(null));
 
       document.getElementById("saveCustomBtn").addEventListener("click", () => {
         const label = document.getElementById("customLabelInput").value.trim();
@@ -937,13 +1050,20 @@
           return;
         }
         const list = getStatuses();
-        list.push({ icon: pickedIcon, label, message });
-        try { localStorage.setItem(STATUSES_KEY, JSON.stringify(list)); } catch (e) {}
-        document.getElementById("customLabelInput").value = "";
-        document.getElementById("customMessageInput").value = "";
+        const entry = { icon: pickedIcon, label, message };
+
+        if (typeof editingStatusIndex === "number" && list[editingStatusIndex]) {
+          list[editingStatusIndex] = entry;
+          showToast("Зміни збережено");
+        } else {
+          list.push(entry);
+          showToast("Кнопку додано");
+        }
+
+        editingStatusIndex = null;
+        saveStatusesList(list);
         renderStatuses();
         switchTab("home");
-        showToast("Кнопку збережено");
       });
 
       // --- КРУГЛИЙ ТАЙМЕР ПРОГУЛЯНКИ ---
